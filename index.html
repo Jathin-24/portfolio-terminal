@@ -21,21 +21,45 @@
 
   <!-- Boot screen -->
   <div id="boot" class="boot">
+    <div class="boot-scan" aria-hidden="true"></div>
     <div class="boot-inner">
       <div class="boot-brand">
-        <div class="boot-logo">JATHIN_OS</div>
+        <div class="boot-logo">JATHIN_OS<span class="cursor-block">█</span></div>
         <div class="boot-sub">monochrome terminal portfolio / build v2.0</div>
       </div>
-      <div class="boot-log" id="boot-log">
-        <div class="boot-line" data-delay="0">[ <span class="ok">OK</span> ] BIOS check .............. passed</div>
-        <div class="boot-line" data-delay="220">[ <span class="ok">OK</span> ] mounting /dev/portfolio . ready</div>
-        <div class="boot-line" data-delay="440">[ <span class="ok">OK</span> ] loading kernel modules .. jathin_core, projects, ml_ai</div>
-        <div class="boot-line" data-delay="700">[ <span class="ok">OK</span> ] starting network ........ github, linkedin, vercel</div>
-        <div class="boot-line" data-delay="950">[ <span class="ok">OK</span> ] authenticating user ..... Jathin Lalith Dachepelli</div>
-        <div class="boot-line" data-delay="1200">[ <span class="ok">OK</span> ] spawning terminal sessions ...</div>
-        <div class="boot-line" data-delay="1500">[ <span class="ok">OK</span> ] welcome, recruiter. type <span class="accent">help</span> inside terminal.</div>
+      <div class="boot-layout">
+        <div class="boot-log" id="boot-log">
+          <div class="boot-line" data-delay="0">[ <span class="ok">OK</span> ] BIOS check .............. passed</div>
+          <div class="boot-line" data-delay="180">[ <span class="ok">OK</span> ] mounting /dev/portfolio . ready</div>
+          <div class="boot-line" data-delay="360">[ <span class="ok">OK</span> ] loading modules ......... jathin_core, projects, ml_ai</div>
+          <div class="boot-line" data-delay="560">[ <span class="ok">OK</span> ] network services ........ github, linkedin, vercel</div>
+          <div class="boot-line" data-delay="760">[ <span class="ok">OK</span> ] authenticating user ..... Jathin Lalith Dachepelli</div>
+          <div class="boot-line" data-delay="980">[ <span class="ok">OK</span> ] loading UI assets ....... windows, palette, shell</div>
+          <div class="boot-line" data-delay="1200">[ <span class="ok">OK</span> ] calibrating accent ...... <span class="accent">monochrome+</span></div>
+          <div class="boot-line" data-delay="1420">[ <span class="ok">OK</span> ] desktop ready ........... press ENTER to launch</div>
+        </div>
+        <div class="boot-side">
+          <div class="boot-side-title">system.profile</div>
+          <div class="boot-kv"><span>user</span><b>jathin</b></div>
+          <div class="boot-kv"><span>role</span><b>SWE / AI / Full-Stack</b></div>
+          <div class="boot-kv"><span>intern</span><b>Flipkart (ML & AI)</b></div>
+          <div class="boot-kv"><span>cgpa</span><b>8.82 / 10</b></div>
+          <div class="boot-kv"><span>status</span><b class="accent">available</b></div>
+          <div class="boot-ascii">
+┌──────────────┐
+│   ▣  J_OS    │
+│   >_ ready   │
+│   [████░░]   │
+└──────────────┘</div>
+        </div>
       </div>
-      <div class="boot-progress"><div class="boot-bar" id="boot-bar"></div></div>
+      <div class="boot-progress-wrap">
+        <div class="boot-progress-meta">
+          <span id="boot-status">INITIALIZING...</span>
+          <span id="boot-percent">0%</span>
+        </div>
+        <div class="boot-progress"><div class="boot-bar" id="boot-bar"><span class="boot-bar-glow"></span></div></div>
+      </div>
       <div class="boot-actions">
         <button class="btn-primary" id="boot-enter">[ ENTER ] launch desktop</button>
         <span class="boot-hint">or press Enter / click anywhere</span>
@@ -90,15 +114,103 @@
 ╚█████╔╝██║  ██║   ██║   ██║  ██║██║██║ ╚████║     ╚██████╔╝███████║
  ╚════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝      ╚═════╝ ╚══════╝
         </pre>
-        <div class="empty-title">no windows open</div>
-        <div class="empty-sub">the desktop is quiet... but the system is ready.</div>
+        <div class="empty-title">desktop ready</div>
+        <div class="empty-sub">no windows open — launch a session or explore the system.</div>
         <div class="empty-actions">
           <button class="btn-primary" data-open-win="about">[ open about ]</button>
           <button class="btn-primary" data-open-win="projects">[ open projects ]</button>
           <button class="btn-primary" id="empty-new-terminal">[ + new terminal ]</button>
           <button class="btn-primary" id="empty-open-all">[ open all ]</button>
         </div>
-        <div class="empty-hint">tip: press <span class="accent">Ctrl+K</span> for command palette · type <span class="accent">sudo hire-jathin</span> in a terminal</div>
+        <div class="empty-hint">tip: press <span class="accent">Ctrl+K</span> for command palette · <span class="accent">N</span> for new terminal · try <span class="accent">sudo hire-jathin</span></div>
+      </div>
+
+      <!-- Background widgets / stats (visible when desktop is empty) -->
+      <div class="bg-widgets" id="bg-widgets" aria-hidden="true">
+        <div class="widget widget-radar">
+          <div class="widget-label">skill_radar.sys</div>
+          <svg viewBox="0 0 220 220" class="radar-svg">
+            <defs>
+              <linearGradient id="radarFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <!-- grid rings -->
+            <polygon points="110,20 188,72 170,158 50,158 32,72" fill="none" stroke="rgba(var(--accent-rgb),.18)" stroke-width="1"/>
+            <polygon points="110,42 168,82 154,146 66,146 52,82" fill="none" stroke="rgba(var(--accent-rgb),.14)" stroke-width="1"/>
+            <polygon points="110,64 148,93 138,134 82,134 72,93" fill="none" stroke="rgba(var(--accent-rgb),.12)" stroke-width="1"/>
+            <polygon points="110,86 128,103 122,122 98,122 92,103" fill="none" stroke="rgba(var(--accent-rgb),.10)" stroke-width="1"/>
+            <!-- axes -->
+            <line x1="110" y1="110" x2="110" y2="20" stroke="rgba(var(--accent-rgb),.14)"/>
+            <line x1="110" y1="110" x2="188" y2="72" stroke="rgba(var(--accent-rgb),.14)"/>
+            <line x1="110" y1="110" x2="170" y2="158" stroke="rgba(var(--accent-rgb),.14)"/>
+            <line x1="110" y1="110" x2="50" y2="158" stroke="rgba(var(--accent-rgb),.14)"/>
+            <line x1="110" y1="110" x2="32" y2="72" stroke="rgba(var(--accent-rgb),.14)"/>
+            <!-- data shape -->
+            <polygon class="radar-shape" points="110,28 178,78 155,148 62,145 44,80" fill="url(#radarFill)" stroke="var(--accent)" stroke-width="1.8"/>
+            <!-- dots -->
+            <circle cx="110" cy="28" r="2.5" fill="var(--accent)"/><circle cx="178" cy="78" r="2.5" fill="var(--accent)"/>
+            <circle cx="155" cy="148" r="2.5" fill="var(--accent)"/><circle cx="62" cy="145" r="2.5" fill="var(--accent)"/>
+            <circle cx="44" cy="80" r="2.5" fill="var(--accent)"/>
+            <!-- labels -->
+            <text x="110" y="12" text-anchor="middle" class="radar-label">AI / ML</text>
+            <text x="200" y="72" text-anchor="start" class="radar-label">Frontend</text>
+            <text x="178" y="175" text-anchor="start" class="radar-label">Backend</text>
+            <text x="42" y="175" text-anchor="end" class="radar-label">Mobile</text>
+            <text x="18" y="72" text-anchor="end" class="radar-label">DevOps</text>
+          </svg>
+        </div>
+
+        <div class="widget widget-bars">
+          <div class="widget-label">project_metrics.log</div>
+          <div class="bar-chart">
+            <div class="bar-row"><span class="bar-name">AI / ML</span><div class="bar-track"><div class="bar-fill" style="--w:92%"><span>9</span></div></div></div>
+            <div class="bar-row"><span class="bar-name">Web</span><div class="bar-track"><div class="bar-fill" style="--w:72%"><span>5</span></div></div></div>
+            <div class="bar-row"><span class="bar-name">Mobile</span><div class="bar-track"><div class="bar-fill" style="--w:45%"><span>3</span></div></div></div>
+            <div class="bar-row"><span class="bar-name">Backend</span><div class="bar-track"><div class="bar-fill" style="--w:30%"><span>2</span></div></div></div>
+            <div class="bar-row"><span class="bar-name">Repos</span><div class="bar-track"><div class="bar-fill" style="--w:100%"><span>100+</span></div></div></div>
+          </div>
+        </div>
+
+        <div class="widget widget-stats">
+          <div class="widget-label">live_stats.dat</div>
+          <div class="stat-grid">
+            <div class="stat"><div class="stat-num" data-count="19">0</div><div class="stat-lbl">projects</div></div>
+            <div class="stat"><div class="stat-num" data-count="100">0</div><div class="stat-lbl">+ repos</div></div>
+            <div class="stat"><div class="stat-num" data-count="6">0</div><div class="stat-lbl">live deploys</div></div>
+            <div class="stat"><div class="stat-num" data-count="882" data-decimal="2">0</div><div class="stat-lbl">CGPA</div></div>
+          </div>
+          <div class="mini-spark">
+            <svg viewBox="0 0 240 50" preserveAspectRatio="none">
+              <polyline points="0,42 20,38 40,40 60,28 80,30 100,18 120,22 140,12 160,16 180,8 200,10 220,4 240,6" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+              <polyline points="0,42 20,38 40,40 60,28 80,30 100,18 120,22 140,12 160,16 180,8 200,10 220,4 240,6 240,50 0,50" fill="rgba(var(--accent-rgb),.08)" stroke="none"/>
+            </svg>
+            <div class="spark-label">build_activity ↑</div>
+          </div>
+        </div>
+
+        <div class="widget widget-wave">
+          <div class="widget-label">signal.monitor</div>
+          <div class="wave-bars" id="wave-bars">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="wave-meta"><span>SYS: ACTIVE</span><span class="accent">● ONLINE</span></div>
+        </div>
+      </div>
+
+      <!-- decorative ticks / sticks -->
+      <div class="bg-ticks" aria-hidden="true">
+        <div class="tick-ruler tick-top"></div>
+        <div class="tick-ruler tick-left"></div>
+        <div class="tick-ruler tick-right"></div>
+        <div class="corner-mark cm-tl">┌──</div>
+        <div class="corner-mark cm-tr">──┐</div>
+        <div class="corner-mark cm-bl">└──</div>
+        <div class="corner-mark cm-br">──┘</div>
+        <div class="crosshair ch-a">+</div>
+        <div class="crosshair ch-b">+</div>
       </div>
 
       <!-- ABOUT WINDOW -->

@@ -32,11 +32,20 @@
   const bootLines = $$('.boot-line');
   const bootBar = $('#boot-bar');
   function runBoot() {
+    const status = document.getElementById('boot-status');
+    const pct = document.getElementById('boot-percent');
+    const msgs = ['INITIALIZING...','LOADING MODULES...','CONNECTING SERVICES...','PREPARING DESKTOP...','READY.'];
     bootLines.forEach((line, i) => {
       const delay = Number(line.dataset.delay || i * 220);
-      setTimeout(() => { line.classList.add('show'); bootBar.style.width = Math.min(100, ((i+1)/bootLines.length)*100) + '%'; }, delay);
+      setTimeout(() => {
+        line.classList.add('show');
+        const p = Math.min(100, Math.round(((i+1)/bootLines.length)*100));
+        bootBar.style.width = p + '%';
+        if(pct) pct.textContent = p + '%';
+        if(status) status.textContent = msgs[Math.min(msgs.length-1, Math.floor((p/100)*msgs.length))];
+      }, delay);
     });
-    setTimeout(() => { bootBar.style.width = '100%'; }, 1700);
+    setTimeout(() => { bootBar.style.width='100%'; if(pct) pct.textContent='100%'; if(status) status.textContent='READY. LAUNCH WHEN YOU ARE.'; }, 1700);
   }
   function enterDesktop() {
     if (!boot || boot.classList.contains('gone')) return;
@@ -44,7 +53,14 @@
     boot.style.transition = 'opacity .5s ease, transform .5s ease';
     boot.style.opacity = '0';
     boot.style.transform = 'scale(1.02)';
-    setTimeout(() => { boot.style.display = 'none'; desktop.classList.remove('hidden'); openWindow('about'); refreshDock(); }, 480);
+    setTimeout(() => {
+      boot.style.display = 'none';
+      desktop.classList.remove('hidden');
+      // start clean: no windows open
+      getWins().forEach(w => { w.style.display='none'; w.classList.add('minimized'); w.classList.remove('focused'); });
+      refreshDock(); updateEmptyState();
+      setTimeout(animateStats, 300);
+    }, 480);
   }
   runBoot();
   $('#boot-enter').addEventListener('click', (e)=>{e.stopPropagation(); enterDesktop();});
@@ -144,13 +160,36 @@
   }
 
   function visibleWins(){ return getWins().filter(w => w.style.display !== 'none' && !w.classList.contains('minimized')); }
+  function animateStats(){
+    $$('.stat-num[data-count]').forEach(el => {
+      if(el.dataset.animated) return;
+      el.dataset.animated = '1';
+      const target = Number(el.dataset.count || 0);
+      const decimal = Number(el.dataset.decimal || 0);
+      const duration = 1100;
+      const start = performance.now();
+      function step(now){
+        const t = Math.min(1, (now-start)/duration);
+        const ease = 1 - Math.pow(1-t, 3);
+        const val = target * ease;
+        el.textContent = decimal ? (val/100).toFixed(decimal) : Math.round(val).toString();
+        if(t < 1) requestAnimationFrame(step);
+        else el.textContent = decimal ? (target/100).toFixed(decimal) : String(target);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
   function updateEmptyState(){
     const empty = document.getElementById('empty-state');
     const hint = document.getElementById('desktop-hint');
+    const widgets = document.getElementById('bg-widgets');
     if(!empty) return;
     const any = visibleWins().length > 0;
     empty.classList.toggle('visible', !any);
     if(hint) hint.classList.toggle('dimmed', !any);
+    if(widgets) widgets.classList.toggle('dim', any);
+    if(!any) animateStats();
   }
 
   function bindWindow(win){
