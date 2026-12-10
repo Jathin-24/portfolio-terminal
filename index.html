@@ -53,9 +53,11 @@
         <span class="topbar-muted">terminal portfolio</span>
       </div>
       <div class="topbar-center">
-        <button class="top-pill" id="btn-open-all" title="Open all windows">[ + open all ]</button>
+        <button class="top-pill" id="btn-new-terminal" title="Spawn a new terminal session">[ + terminal ]</button>
+        <button class="top-pill" id="btn-open-all" title="Open all windows">[ open all ]</button>
         <button class="top-pill" id="btn-tile" title="Arrange windows">[ tile ]</button>
         <button class="top-pill" id="btn-cascade" title="Cascade windows">[ cascade ]</button>
+        <button class="top-pill" id="btn-palette" title="Command palette (Ctrl+K)">[ ctrl+k ]</button>
       </div>
       <div class="topbar-right">
         <div class="theme-switcher" aria-label="Accent color">
@@ -66,16 +68,37 @@
           <button class="theme-dot" data-theme="amber" title="Amber" style="--dot:#ffbf5f"></button>
           <button class="theme-dot" data-theme="purple" title="Purple" style="--dot:#c89bff"></button>
         </div>
+        <button class="top-pill fx-pill" id="btn-fx" title="Toggle visual FX">[ fx: on ]</button>
         <span class="clock" id="clock">00:00:00</span>
       </div>
     </header>
 
     <main class="workspace" id="workspace">
-      <div class="desktop-hint">
+      <div class="desktop-hint" id="desktop-hint">
         <div class="hint-title">~/desktop</div>
         <div class="hint-line">drag windows by title bar · double-click title to maximize · click dock to open/minimize</div>
         <div class="hint-line">try the command line inside <span class="accent">about.term</span> → <span class="accent">help</span></div>
-        <div class="hint-line">shortcuts: <span class="accent">1-6</span> open windows · <span class="accent">T</span> tile · <span class="accent">Esc</span> minimize</div>
+        <div class="hint-line">shortcuts: <span class="accent">1-6</span> open windows · <span class="accent">T</span> tile · <span class="accent">N</span> new terminal · <span class="accent">Ctrl+K</span> palette · <span class="accent">Esc</span> minimize</div>
+      </div>
+
+      <div class="empty-state" id="empty-state">
+        <pre class="empty-ascii" aria-hidden="true">
+     ██╗ █████╗ ████████╗██╗  ██╗██╗███╗   ██╗      ██████╗ ███████╗
+     ██║██╔══██╗╚══██╔══╝██║  ██║██║████╗  ██║     ██╔═══██╗██╔════╝
+     ██║███████║   ██║   ███████║██║██╔██╗ ██║     ██║   ██║███████╗
+██   ██║██╔══██║   ██║   ██╔══██║██║██║╚██╗██║     ██║   ██║╚════██║
+╚█████╔╝██║  ██║   ██║   ██║  ██║██║██║ ╚████║     ╚██████╔╝███████║
+ ╚════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝      ╚═════╝ ╚══════╝
+        </pre>
+        <div class="empty-title">no windows open</div>
+        <div class="empty-sub">the desktop is quiet... but the system is ready.</div>
+        <div class="empty-actions">
+          <button class="btn-primary" data-open-win="about">[ open about ]</button>
+          <button class="btn-primary" data-open-win="projects">[ open projects ]</button>
+          <button class="btn-primary" id="empty-new-terminal">[ + new terminal ]</button>
+          <button class="btn-primary" id="empty-open-all">[ open all ]</button>
+        </div>
+        <div class="empty-hint">tip: press <span class="accent">Ctrl+K</span> for command palette · type <span class="accent">sudo hire-jathin</span> in a terminal</div>
       </div>
 
       <!-- ABOUT WINDOW -->
@@ -318,6 +341,21 @@
         <span class="dock-status"><span class="status-dot"></span>available for opportunities</span>
       </div>
     </footer>
+  </div>
+
+  <!-- Command palette -->
+  <div class="palette-overlay hidden" id="palette-overlay" aria-hidden="true">
+    <div class="palette-modal" role="dialog" aria-label="Command palette">
+      <div class="palette-top">
+        <span class="p">&gt;</span>
+        <input id="palette-input" class="palette-input" type="text" placeholder="Type a command... (open projects, theme blue, new terminal, hire-jathin)" autocomplete="off" spellcheck="false" />
+        <span class="palette-esc">ESC</span>
+      </div>
+      <div class="palette-list" id="palette-list"></div>
+      <div class="palette-foot">
+        <span>↑↓ navigate</span><span>↵ run</span><span>esc close</span>
+      </div>
+    </div>
   </div>
 
   <script src="script.js"></script>

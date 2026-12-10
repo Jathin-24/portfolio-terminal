@@ -97,11 +97,13 @@
   }));
 
   /* ---------- WINDOW MANAGER ---------- */
-  const wins = $$('.win');
+  const getWins = () => $$('.win');
   let z = 20;
+  let termSeq = 1;
   function bringToFront(win){
     z += 1; win.style.zIndex = z;
-    wins.forEach(w=>w.classList.toggle('focused', w===win));
+    getWins().forEach(w=>w.classList.toggle('focused', w===win));
+    updateEmptyState();
   }
   function openWindow(name){
     const win = document.getElementById('win-'+name);
@@ -110,13 +112,20 @@
     win.style.display = 'flex';
     bringToFront(win);
     refreshDock();
+    updateEmptyState();
   }
   function closeWindow(win){
     win.classList.add('closing');
-    setTimeout(()=>{ win.classList.remove('closing'); win.style.display='none'; win.classList.add('minimized'); refreshDock(); }, 160);
+    setTimeout(()=>{
+      win.classList.remove('closing');
+      // remove spawned terminals, hide built-ins
+      if(win.dataset.dynamic==='1'){ win.remove(); }
+      else { win.style.display='none'; win.classList.add('minimized'); }
+      refreshDock(); updateEmptyState();
+    }, 160);
   }
   function minimizeWindow(win){
-    win.classList.add('minimized'); win.style.display='none'; refreshDock();
+    win.classList.add('minimized'); win.style.display='none'; refreshDock(); updateEmptyState();
   }
   function toggleMax(win){
     const was = win.classList.contains('maximized');
@@ -131,9 +140,22 @@
       const open = win && win.style.display !== 'none' && !win.classList.contains('minimized');
       item.classList.toggle('active', !!open);
     });
+    updateEmptyState();
   }
 
-  wins.forEach(win => {
+  function visibleWins(){ return getWins().filter(w => w.style.display !== 'none' && !w.classList.contains('minimized')); }
+  function updateEmptyState(){
+    const empty = document.getElementById('empty-state');
+    const hint = document.getElementById('desktop-hint');
+    if(!empty) return;
+    const any = visibleWins().length > 0;
+    empty.classList.toggle('visible', !any);
+    if(hint) hint.classList.toggle('dimmed', !any);
+  }
+
+  function bindWindow(win){
+    if(win.dataset.bound) return;
+    win.dataset.bound = '1';
     win.addEventListener('mousedown', ()=>bringToFront(win));
     win.addEventListener('touchstart', ()=>bringToFront(win), {passive:true});
 
@@ -147,7 +169,6 @@
       });
     });
 
-    // double click title to maximize
     const bar = win.querySelector('.win-bar');
     bar.addEventListener('dblclick', (e)=>{
       if(e.target.closest('.wdot')) return;
@@ -193,7 +214,8 @@
     }
     bar.addEventListener('mousedown', onDown);
     bar.addEventListener('touchstart', onDown, {passive:false});
-  });
+  }
+  getWins().forEach(bindWindow);
 
   /* ---------- DOCK / OPENERS ---------- */
   const workspace = $('#workspace');
@@ -212,7 +234,6 @@
   $('#btn-tile').addEventListener('click', tileWindows);
   $('#btn-cascade').addEventListener('click', cascadeWindows);
 
-  function visibleWins(){ return wins.filter(w => w.style.display !== 'none' && !w.classList.contains('minimized')); }
   function tileWindows(){
     const vw = visibleWins();
     if(vw.length===0) return;
@@ -247,7 +268,8 @@
   }
 
   // Start: show about, hide others
-  wins.forEach(w => { if(w.id !== 'win-about'){ w.style.display='none'; w.classList.add('minimized'); } });
+  getWins().forEach(w => { if(w.id !== 'win-about'){ w.style.display='none'; w.classList.add('minimized'); } });
+  refreshDock(); updateEmptyState();
   // open about on load handled after boot
 
   /* ---------- MINI TERMINAL ---------- */
@@ -372,8 +394,194 @@
   window.addEventListener('mouseleave', ()=>{mouse.x=-999;mouse.y=-999;});
   resize(); requestAnimationFrame(draw);
 
+  /* ---------- SPAWNABLE TERMINALS ---------- */
+  function spawnTerminal(initialCmd=''){
+    termSeq += 1;
+    const id = `win-term-${termSeq}`;
+    const win = document.createElement('section');
+    const offset = 40 + ((termSeq % 6) * 28);
+    win.className = 'win';
+    win.id = id;
+    win.dataset.win = id;
+    win.dataset.dynamic = '1';
+    win.style.left = Math.min(offset + 120, workspace.clientWidth - 360) + 'px';
+    win.style.top = Math.min(offset + 60, workspace.clientHeight - 260) + 'px';
+    win.style.width = 'min(680px, calc(100vw - 140px))';
+    win.style.zIndex = ++z;
+    win.innerHTML = `
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">terminal_${termSeq}.sh — session</div>
+          <div class="win-badge">live</div>
+        </div>
+        <div class="win-body">
+          <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">./session.sh</span></div>
+          <div class="out muted">New session spawned. Type <span class="accent">help</span>. Try <span class="accent">sudo hire-jathin</span>.</div>
+          <div class="term-output"></div>
+          <div class="prompt-row">
+            <span class="p">jathin@portfolio:~$</span>
+            <input class="mini-input term-input" type="text" spellcheck="false" autocomplete="off" placeholder="help | ls | open github | theme red | neofetch | clear" />
+          </div>
+        </div>`;
+    workspace.appendChild(win);
+    bindWindow(win);
+    bringToFront(win);
+    wireTerminal(win.querySelector('.term-input'), win.querySelector('.term-output'));
+    refreshDock(); updateEmptyState();
+    if(initialCmd) {
+      const inp = win.querySelector('.term-input');
+      inp.value = initialCmd;
+      inp.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter'}));
+    }
+    setTimeout(()=>win.querySelector('.term-input')?.focus(), 60);
+    return win;
+  }
+
+  function wireTerminal(input, out){
+    if(!input || !out) return;
+    const print = (text, cls='') => { const d=document.createElement('div'); d.className='mline '+cls; d.textContent=text; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+    const run = (raw) => {
+      const cmd = raw.trim(); if(!cmd) return;
+      print(`jathin@portfolio:~$ ${cmd}`, 'dim');
+      const [c, ...rest] = cmd.toLowerCase().split(/\s+/);
+      const arg = rest.join(' ');
+      const map = {
+        help: () => print('commands: help, whoami, ls, projects, skills, experience, contact, resume, about, open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>, theme <green|blue|red|amber|purple>, neofetch, sudo hire-jathin, clear'),
+        whoami: () => print('Jathin Lalith Dachepelli — SWE / AI / Full-Stack / Mobile'),
+        ls: () => print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf  terminal_*.sh'),
+        about: () => { openWindow('about'); print('opened about.term'); },
+        projects: () => { openWindow('projects'); print(`opened projects.log (${PROJECTS.length} projects)`); },
+        skills: () => { openWindow('skills'); print('opened skills.md'); },
+        experience: () => { openWindow('experience'); print('opened experience.log'); },
+        contact: () => { openWindow('contact'); print('opened contact.sh'); },
+        resume: () => { openWindow('resume'); print('opened resume.pdf'); },
+        clear: () => { out.innerHTML=''; },
+        neofetch: () => { ['JATHIN_OS','user: jathin','role: SWE / AI / Full-Stack','intern: Flipkart ML & AI (Data Science)','college: KKR & KSR Institute of Technology and Sciences','cgpa: 8.82/10','stack: Python, TS, Flutter, FastAPI, AI/ML','motto: build real things.'].forEach(l=>print(l,'accent')); },
+        sudo: () => {
+          if(arg === 'hire-jathin' || arg === 'hire jathin'){ print('ACCESS GRANTED ✅', 'accent'); print('Best move. Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact'); }
+          else print('permission denied (try: sudo hire-jathin)', 'err');
+        },
+        theme: () => {
+          const ok=['green','blue','red','amber','purple'];
+          if(ok.includes(arg)){ setTheme(arg); print(`accent -> ${arg}`, 'accent'); }
+          else print(`usage: theme <${ok.join('|')}>`, 'err');
+        },
+        open: () => {
+          const map={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/',hisaabbol:'https://hisaabbol-backend.onrender.com'};
+          if(map[arg]){ window.open(map[arg],'_blank','noopener'); print(`opening ${arg}...`); }
+          else print('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey|hisaabbol>', 'err');
+        },
+        curl: () => print('200 OK — jathin is online. repos: github.com/Jathin-24', 'accent')
+      };
+      (map[c] || (()=>print(`command not found: ${c} (try help)`, 'err')))();
+    };
+    input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ run(input.value); input.value=''; } });
+  }
+
+  // wire main mini terminal to same engine
+  (function(){
+    const mi = $('#mini-input'); const mo = $('#mini-output');
+    if(!mi || !mo) return;
+    const print = (text, cls='') => { const d=document.createElement('div'); d.className='mline '+cls; d.textContent=text; mo.appendChild(d); mo.scrollTop = mo.scrollHeight; };
+    mi.replaceWith(mi.cloneNode(true));
+    const mi2 = $('#mini-input');
+    const run = (raw)=>{
+      const cmd=raw.trim(); if(!cmd) return;
+      print(`jathin@portfolio:~$ ${cmd}`,'dim');
+      const [c,...rest]=cmd.toLowerCase().split(/\s+/); const arg=rest.join(' ');
+      const map = {
+        help:()=>print('commands: help, about, projects, skills, experience, contact, resume, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami, neofetch, sudo hire-jathin'),
+        about:()=>openWindow('about'), projects:()=>{openWindow('projects'); print(`opened projects (${PROJECTS.length})`);}, skills:()=>openWindow('skills'), experience:()=>openWindow('experience'), contact:()=>openWindow('contact'), resume:()=>openWindow('resume'),
+        whoami:()=>print('Jathin Lalith Dachepelli — SWE / AI / Full-Stack / Mobile'), ls:()=>print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf'), clear:()=>{mo.innerHTML='';},
+        neofetch:()=>['JATHIN_OS','user: jathin','role: SWE / AI / Full-Stack','intern: Flipkart ML & AI (Data Science)','college: KKR & KSR ITS','cgpa: 8.82/10'].forEach(l=>print(l,'accent')),
+        sudo:()=>{ if(arg==='hire-jathin'||arg==='hire jathin'){print('ACCESS GRANTED ✅','accent'); print('Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact');} else print('permission denied (try: sudo hire-jathin)','err'); },
+        theme:()=>{const ok=['green','blue','red','amber','purple']; if(ok.includes(arg)){setTheme(arg); print(`accent -> ${arg}`,'accent');} else print('usage: theme <green|blue|red|amber|purple>','err');},
+        open:()=>{const m={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/'}; if(m[arg]){window.open(m[arg],'_blank','noopener'); print(`opening ${arg}...`);} else print('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>','err');}
+      };
+      (map[c]||(()=>print(`command not found: ${c} (try help)`,'err')))();
+    };
+    mi2.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ run(mi2.value); mi2.value=''; }});
+  })();
+
+  /* ---------- BUTTONS ---------- */
+  $('#btn-new-terminal').addEventListener('click', ()=>spawnTerminal());
+  $('#empty-new-terminal').addEventListener('click', ()=>spawnTerminal());
+  $('#empty-open-all').addEventListener('click', ()=> ['about','projects','experience','skills','contact','resume'].forEach(openWindow));
+
+  /* ---------- FX TOGGLE ---------- */
+  const FX_KEY='jathin_os_fx';
+  function setFx(on){
+    document.body.classList.toggle('fx-off', !on);
+    $('#btn-fx').textContent = on ? '[ fx: on ]' : '[ fx: off ]';
+    localStorage.setItem(FX_KEY, on ? '1':'0');
+  }
+  $('#btn-fx').addEventListener('click', ()=> setFx(document.body.classList.contains('fx-off')));
+  setFx(localStorage.getItem(FX_KEY) !== '0');
+
+  /* ---------- COMMAND PALETTE ---------- */
+  const overlay = $('#palette-overlay');
+  const pInput = $('#palette-input');
+  const pList = $('#palette-list');
+  const PALETTE = [
+    {icon:'>_', text:'New terminal session', hint:'spawn', run:()=>spawnTerminal()},
+    {icon:'▣', text:'Open About', hint:'window', run:()=>openWindow('about')},
+    {icon:'▦', text:'Open Projects', hint:'window', run:()=>openWindow('projects')},
+    {icon:'≡', text:'Open Experience', hint:'window', run:()=>openWindow('experience')},
+    {icon:'#', text:'Open Skills', hint:'window', run:()=>openWindow('skills')},
+    {icon:'@', text:'Open Contact', hint:'window', run:()=>openWindow('contact')},
+    {icon:'↓', text:'Open Resume', hint:'window', run:()=>openWindow('resume')},
+    {icon:'+', text:'Open all windows', hint:'layout', run:()=>['about','projects','experience','skills','contact','resume'].forEach(openWindow)},
+    {icon:'::', text:'Tile windows', hint:'layout', run:()=>tileWindows()},
+    {icon:'//', text:'Cascade windows', hint:'layout', run:()=>cascadeWindows()},
+    {icon:'●', text:'Theme: Green', hint:'accent', run:()=>setTheme('green')},
+    {icon:'●', text:'Theme: Blue', hint:'accent', run:()=>setTheme('blue')},
+    {icon:'●', text:'Theme: Red', hint:'accent', run:()=>setTheme('red')},
+    {icon:'●', text:'Theme: Amber', hint:'accent', run:()=>setTheme('amber')},
+    {icon:'●', text:'Theme: Purple', hint:'accent', run:()=>setTheme('purple')},
+    {icon:'↗', text:'Open GitHub', hint:'link', run:()=>window.open('https://github.com/Jathin-24','_blank')},
+    {icon:'↗', text:'Open LinkedIn', hint:'link', run:()=>window.open('https://linkedin.com/in/jathin24','_blank')},
+    {icon:'✉', text:'Send Email', hint:'link', run:()=>window.open('mailto:jlr.jathinlalith@gmail.com','_blank')},
+    {icon:'✦', text:'sudo hire-jathin', hint:'easter egg', run:()=>{ spawnTerminal('sudo hire-jathin'); }},
+    {icon:'~', text:'Run neofetch', hint:'easter egg', run:()=>{ spawnTerminal('neofetch'); }},
+  ];
+  let palIndex = 0;
+  function openPalette(){ overlay.classList.remove('hidden'); pInput.value=''; renderPalette(''); pInput.focus(); }
+  function closePalette(){ overlay.classList.add('hidden'); }
+  function renderPalette(q){
+    const items = PALETTE.filter(x => x.text.toLowerCase().includes(q.toLowerCase()));
+    palIndex = 0;
+    if(items.length===0){ pList.innerHTML = '<div class="pal-empty">No matching command. Try "terminal", "theme", "projects"...</div>'; return; }
+    pList.innerHTML = items.map((x,i)=>`<div class="pal-item ${i===0?'active':''}" data-i="${i}">
+      <span class="pal-icon">${x.icon}</span><span class="pal-text">${x.text}</span><span class="pal-hint">${x.hint}</span>
+    </div>`).join('');
+    $$('.pal-item', pList).forEach((el, idx)=> el.addEventListener('click', ()=>{ items[idx].run(); closePalette(); }));
+    pList._items = items;
+  }
+  function movePal(dir){
+    const items = pList._items || []; if(!items.length) return;
+    palIndex = Math.max(0, Math.min(items.length-1, palIndex + dir));
+    $$('.pal-item', pList).forEach((el,i)=>el.classList.toggle('active', i===palIndex));
+    $$('.pal-item', pList)[palIndex]?.scrollIntoView({block:'nearest'});
+  }
+  function runPal(){ const items=pList._items||[]; if(items[palIndex]){ items[palIndex].run(); closePalette(); } }
+  pInput.addEventListener('input', ()=>renderPalette(pInput.value));
+  pInput.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowDown'){ e.preventDefault(); movePal(1); }
+    if(e.key==='ArrowUp'){ e.preventDefault(); movePal(-1); }
+    if(e.key==='Enter'){ e.preventDefault(); runPal(); }
+    if(e.key==='Escape'){ closePalette(); }
+  });
+  overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closePalette(); });
+  $('#btn-palette').addEventListener('click', openPalette);
+
   /* ---------- KEYBOARD SHORTCUTS ---------- */
   window.addEventListener('keydown', (e)=>{
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); overlay.classList.contains('hidden') ? openPalette() : closePalette(); return; }
+    if(!overlay.classList.contains('hidden')) { if(e.key==='Escape') closePalette(); return; }
     if(e.target && (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA')) return;
     const k = e.key.toLowerCase();
     if(k==='1') openWindow('about');
@@ -383,9 +591,10 @@
     if(k==='5') openWindow('contact');
     if(k==='6') openWindow('resume');
     if(k==='t') tileWindows();
-    if(k==='escape') { const f = wins.find(w=>w.classList.contains('focused') && w.style.display!=='none'); if(f) minimizeWindow(f); }
+    if(k==='n') spawnTerminal();
+    if(k==='escape') { const f = getWins().find(w=>w.classList.contains('focused') && w.style.display!=='none'); if(f) minimizeWindow(f); }
   });
 
-  // Ensure correct state after boot
-  window.addEventListener('load', ()=>{ /* boot handles */ });
+  /* ---------- misc ---------- */
+  updateEmptyState();
 })();

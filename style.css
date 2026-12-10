@@ -90,7 +90,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .clock{font-size:12px;color:var(--muted);min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
 
 .workspace{flex:1;position:relative;overflow:hidden;padding:10px}
-.desktop-hint{position:absolute;right:24px;top:18px;text-align:right;color:var(--muted);font-size:11px;line-height:1.9;pointer-events:none;z-index:1;opacity:.75}
+.desktop-hint{position:absolute;right:24px;top:18px;text-align:right;color:var(--muted);font-size:11px;line-height:1.9;pointer-events:none;z-index:2;opacity:.75;transition:opacity .25s}
+.desktop-hint.dimmed{opacity:0}
 .hint-title{color:rgba(var(--accent-rgb),.5);margin-bottom:4px}
 
 /* Windows */
@@ -254,4 +255,53 @@ a.contact-row:hover{background:rgba(var(--accent-rgb),.05)}
   .contact-row .k{min-width:100%}
   .dock-label{display:none}
   .dock-item{padding:8px 10px}
+}
+
+
+/* Empty state */
+.empty-state{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;z-index:0;pointer-events:none;opacity:0;transform:scale(.98);transition:opacity .35s ease, transform .35s ease;
+}
+.empty-state.visible{opacity:1;transform:scale(1);pointer-events:auto}
+.empty-ascii{color:rgba(var(--accent-rgb),.28);font-size:clamp(6px,1vw,12px);line-height:1.15;margin-bottom:20px;user-select:none;text-shadow:0 0 30px rgba(var(--accent-rgb),.08);white-space:pre}
+.empty-title{font-size:20px;color:var(--text);margin-bottom:8px;letter-spacing:1px}
+.empty-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.empty-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.empty-hint{font-size:11px;color:var(--muted)}
+
+/* Command palette */
+.palette-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;display:flex;align-items:flex-start;justify-content:center;padding:min(10vh,100px) 16px 16px;backdrop-filter:blur(4px)}
+.palette-overlay.hidden{display:none}
+.palette-modal{width:min(720px,100%);background:rgba(12,16,12,.96);border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--accent-rgb),.12);overflow:hidden;animation:winIn .18s ease}
+.palette-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.palette-top .p{color:var(--accent);font-weight:700}
+.palette-input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font:inherit;font-size:14px;min-width:0}
+.palette-input::placeholder{color:#5f7666}
+.palette-esc{font-size:10px;color:var(--muted);border:1px solid var(--border);padding:3px 7px;border-radius:4px}
+.palette-list{max-height:360px;overflow:auto;padding:8px}
+.pal-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:12px;color:#cfe2d6}
+.pal-item:hover,.pal-item.active{background:rgba(var(--accent-rgb),.09);color:var(--text)}
+.pal-icon{color:var(--accent);width:18px;text-align:center;flex-shrink:0}
+.pal-text{flex:1}
+.pal-hint{color:var(--muted);font-size:10px}
+.pal-empty{padding:18px 12px;color:var(--muted);font-size:12px}
+.palette-foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--border);font-size:10px;color:var(--muted)}
+
+/* Spawned terminal window tweaks */
+.win .term-output{min-height:60px;max-height:260px;overflow:auto;margin:8px 0 10px;font-size:12px}
+.win .term-output .mline{padding:3px 0;color:#cfe7d6;white-space:pre-wrap;word-break:break-word}
+.win .term-output .mline.dim{color:var(--muted)}
+.win .term-output .mline.err{color:#ff9b9b}
+.win .term-output .mline.accent{color:var(--accent)}
+
+/* Small FX */
+.glitch{position:relative}
+body.fx-off #fx-canvas, body.fx-off .orb, body.fx-off .bg-noise{display:none !important}
+body.fx-off .bg-grid{opacity:.08}
+
+@media (max-width:900px){
+  .empty-ascii{font-size:5px}
+  .empty-state{position:relative;padding:30px 10px;min-height:50vh}
+  .workspace{min-height:50vh}
 }
