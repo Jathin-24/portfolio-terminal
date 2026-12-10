@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jathin Lalith Dachepelli — Terminal OS</title>
+  <meta name="description" content="Interactive terminal-style portfolio of Jathin Lalith Dachepelli — Software Engineer, AI Engineer, Full-Stack Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient layers -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <!-- Boot screen -->
+  <div id="boot" class="boot">
+    <div class="boot-inner">
+      <div class="boot-brand">
+        <div class="boot-logo">JATHIN_OS</div>
+        <div class="boot-sub">monochrome terminal portfolio / build v2.0</div>
+      </div>
+      <div class="boot-log" id="boot-log">
+        <div class="boot-line" data-delay="0">[ <span class="ok">OK</span> ] BIOS check .............. passed</div>
+        <div class="boot-line" data-delay="220">[ <span class="ok">OK</span> ] mounting /dev/portfolio . ready</div>
+        <div class="boot-line" data-delay="440">[ <span class="ok">OK</span> ] loading kernel modules .. jathin_core, projects, ml_ai</div>
+        <div class="boot-line" data-delay="700">[ <span class="ok">OK</span> ] starting network ........ github, linkedin, vercel</div>
+        <div class="boot-line" data-delay="950">[ <span class="ok">OK</span> ] authenticating user ..... Jathin Lalith Dachepelli</div>
+        <div class="boot-line" data-delay="1200">[ <span class="ok">OK</span> ] spawning terminal sessions ...</div>
+        <div class="boot-line" data-delay="1500">[ <span class="ok">OK</span> ] welcome, recruiter. type <span class="accent">help</span> inside terminal.</div>
+      </div>
+      <div class="boot-progress"><div class="boot-bar" id="boot-bar"></div></div>
+      <div class="boot-actions">
+        <button class="btn-primary" id="boot-enter">[ ENTER ] launch desktop</button>
+        <span class="boot-hint">or press Enter / click anywhere</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop -->
+  <div id="desktop" class="desktop hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-mark">▣</span>
+        <span class="brand">JATHIN_OS</span>
+        <span class="topbar-sep">/</span>
+        <span class="topbar-muted">terminal portfolio</span>
+      </div>
+      <div class="topbar-center">
+        <button class="top-pill" id="btn-open-all" title="Open all windows">[ + open all ]</button>
+        <button class="top-pill" id="btn-tile" title="Arrange windows">[ tile ]</button>
+        <button class="top-pill" id="btn-cascade" title="Cascade windows">[ cascade ]</button>
+      </div>
+      <div class="topbar-right">
+        <div class="theme-switcher" aria-label="Accent color">
+          <span class="theme-label">accent</span>
+          <button class="theme-dot active" data-theme="green" title="Green" style="--dot:#39ff7a"></button>
+          <button class="theme-dot" data-theme="blue" title="Blue" style="--dot:#5fd7ff"></button>
+          <button class="theme-dot" data-theme="red" title="Red" style="--dot:#ff6b6b"></button>
+          <button class="theme-dot" data-theme="amber" title="Amber" style="--dot:#ffbf5f"></button>
+          <button class="theme-dot" data-theme="purple" title="Purple" style="--dot:#c89bff"></button>
+        </div>
+        <span class="clock" id="clock">00:00:00</span>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <div class="desktop-hint">
+        <div class="hint-title">~/desktop</div>
+        <div class="hint-line">drag windows by title bar · double-click title to maximize · click dock to open/minimize</div>
+        <div class="hint-line">try the command line inside <span class="accent">about.term</span> → <span class="accent">help</span></div>
+        <div class="hint-line">shortcuts: <span class="accent">1-6</span> open windows · <span class="accent">T</span> tile · <span class="accent">Esc</span> minimize</div>
+      </div>
+
+      <!-- ABOUT WINDOW -->
+      <section class="win" id="win-about" data-win="about" style="left:40px;top:40px;width:min(760px,calc(100vw - 80px));z-index:10">
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">about.term — jathin@portfolio</div>
+          <div class="win-badge">main</div>
+        </div>
+        <div class="win-body">
+          <div class="term-block">
+            <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">whoami</span></div>
+            <div class="out hero-name">Jathin Lalith Dachepelli</div>
+            <div class="out muted">Software Engineer · AI Engineer · Full-Stack Developer · Mobile App Developer</div>
+          </div>
+          <div class="term-block">
+            <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">cat profile.txt</span></div>
+            <div class="out">Pre-final year B.Tech Computer Science student at <span class="accent">KKR &amp; KSR Institute of Technology and Sciences, Andhra Pradesh</span> (2023–2027). CGPA: <span class="accent">8.82/10</span>.</div>
+            <div class="out">I build production-style web apps, AI/ML systems, mobile apps, and backend services. I care about useful products, clean engineering, and shipping real things.</div>
+          </div>
+          <div class="term-block">
+            <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">ls ./links</span></div>
+            <div class="out links-row">
+              <a class="tlink" href="mailto:jlr.jathinlalith@gmail.com">email</a>
+              <a class="tlink" href="https://github.com/Jathin-24" target="_blank" rel="noopener">github</a>
+              <a class="tlink" href="https://linkedin.com/in/jathin24" target="_blank" rel="noopener">linkedin</a>
+              <button class="tlink tlink-btn" data-open-win="projects">projects</button>
+              <button class="tlink tlink-btn" data-open-win="experience">experience</button>
+              <button class="tlink tlink-btn" data-open-win="contact">contact</button>
+            </div>
+          </div>
+          <div class="term-block">
+            <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">neofetch --mini</span></div>
+            <div class="neofetch">
+              <pre class="neo-art" aria-hidden="true">
+   ╔══════════╗
+   ║  ▣ JOS   ║
+   ║  ──────  ║
+   ║  >_      ║
+   ║          ║
+   ╚══════════╝
+              </pre>
+              <div class="neo-info">
+                <div><span class="k">user</span>      jathin</div>
+                <div><span class="k">role</span>      SWE / AI / Full-Stack</div>
+                <div><span class="k">location</span>  Tenali, Andhra Pradesh, India</div>
+                <div><span class="k">college</span>   KKR &amp; KSR Institute of Technology and Sciences</div>
+                <div><span class="k">cgpa</span>      8.82 / 10</div>
+                <div><span class="k">intern</span>    Flipkart (ML &amp; AI, Data Science Dept)</div>
+                <div><span class="k">repos</span>     100+ public GitHub repos</div>
+                <div><span class="k">focus</span>     AI products, web, mobile, backend</div>
+                <div class="palette"><span class="k">palette</span>   <i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="term-block term-interactive">
+            <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd muted">interactive shell (try: help)</span></div>
+            <div class="mini-output" id="mini-output"></div>
+            <div class="prompt-row">
+              <span class="p">jathin@portfolio:~$</span>
+              <input id="mini-input" class="mini-input" type="text" spellcheck="false" autocomplete="off" placeholder="help | projects | experience | skills | contact | theme blue | open github" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS WINDOW -->
+      <section class="win" id="win-projects" data-win="projects" style="left:120px;top:90px;width:min(860px,calc(100vw - 100px));">
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">projects.log — shipped work</div>
+          <div class="win-badge" id="project-count">0</div>
+        </div>
+        <div class="win-body">
+          <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">ls -la ./projects --featured</span></div>
+          <div class="filter-row">
+            <button class="filter active" data-filter="all">all</button>
+            <button class="filter" data-filter="ai">ai/ml</button>
+            <button class="filter" data-filter="web">web</button>
+            <button class="filter" data-filter="mobile">mobile</button>
+            <button class="filter" data-filter="backend">backend</button>
+          </div>
+          <div class="project-grid" id="project-grid">
+            <!-- cards injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE WINDOW -->
+      <section class="win" id="win-experience" data-win="experience" style="left:180px;top:130px;width:min(760px,calc(100vw - 120px));">
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">experience.log — work history</div>
+          <div class="win-badge">2</div>
+        </div>
+        <div class="win-body">
+          <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">cat experience.log</span></div>
+          <article class="xp">
+            <div class="xp-head">
+              <div>
+                <div class="xp-title">Machine Learning &amp; AI Intern (Remote)</div>
+                <div class="xp-company">Flipkart Pvt. Ltd. <span class="muted">— Data Science Department</span></div>
+              </div>
+              <div class="xp-date">Jun 2025 – Nov 2025</div>
+            </div>
+            <ul class="xp-list">
+              <li>Worked with the Data Science team on ML prediction and data-analysis tasks using real e-commerce datasets from Flipkart’s data-science pipeline.</li>
+              <li>Prepared datasets through preprocessing, exploratory data analysis, and feature engineering to support model development.</li>
+              <li>Supported model tuning, testing, and deployment activities using Python, scikit-learn, Pandas, NumPy, and Matplotlib.</li>
+            </ul>
+          </article>
+          <article class="xp">
+            <div class="xp-head">
+              <div>
+                <div class="xp-title">Independent Developer / Open Source Contributor</div>
+                <div class="xp-company">Self-driven <span class="muted">— GitHub / Hackathons / Product builds</span></div>
+              </div>
+              <div class="xp-date">2025 – Present</div>
+            </div>
+            <ul class="xp-list">
+              <li>Built and maintained 100+ public repositories across AI, full-stack web, mobile, and ML domains.</li>
+              <li>Deployed production apps on Vercel, Render, and Supabase; shipped Android APK releases via GitHub Actions.</li>
+              <li>Participated in HCLTech AMPLIFIED Round 2 and Hack4Hack Round 1; won 1st place at a college-level hackathon (EduVault).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS WINDOW -->
+      <section class="win" id="win-skills" data-win="skills" style="left:240px;top:70px;width:min(700px,calc(100vw - 120px));">
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">skills.md — capabilities</div>
+          <div class="win-badge">stack</div>
+        </div>
+        <div class="win-body">
+          <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">cat skills.md</span></div>
+          <div class="skills-wrap">
+            <div class="skill-group"><div class="sg-title">Languages</div><div class="sg-tags"><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Dart</span><span>Java</span><span>C/C++</span><span>SQL</span><span>HTML/CSS</span><span>Kotlin</span><span>Bash</span></div></div>
+            <div class="skill-group"><div class="sg-title">Frontend</div><div class="sg-tags"><span>React</span><span>Next.js</span><span>Flutter</span><span>React Native</span><span>Tailwind CSS</span><span>Three.js</span><span>PWA</span></div></div>
+            <div class="skill-group"><div class="sg-title">Backend / BaaS</div><div class="sg-tags"><span>FastAPI</span><span>Node.js</span><span>Flask</span><span>Django</span><span>Supabase</span><span>Firebase</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span></div></div>
+            <div class="skill-group"><div class="sg-title">AI / ML</div><div class="sg-tags"><span>Gemini</span><span>OpenRouter</span><span>Groq</span><span>LLaMA/Ollama</span><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow/Keras</span><span>Pandas</span><span>MCP</span><span>Prompt Engineering</span></div></div>
+            <div class="skill-group"><div class="sg-title">DevOps / Tools</div><div class="sg-tags"><span>Docker</span><span>Git/GitHub</span><span>GitHub Actions</span><span>Vercel</span><span>Render</span><span>Netlify</span><span>Streamlit</span><span>Selenium</span><span>Postman</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT WINDOW -->
+      <section class="win" id="win-contact" data-win="contact" style="left:300px;top:160px;width:min(620px,calc(100vw - 100px));">
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">contact.sh — reach out</div>
+          <div class="win-badge">ping</div>
+        </div>
+        <div class="win-body">
+          <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">./contact.sh</span></div>
+          <div class="contact-list">
+            <a class="contact-row" href="mailto:jlr.jathinlalith@gmail.com"><span class="k">email</span><span class="v">jlr.jathinlalith@gmail.com</span><span class="go">send ↗</span></a>
+            <a class="contact-row" href="https://github.com/Jathin-24" target="_blank" rel="noopener"><span class="k">github</span><span class="v">github.com/Jathin-24</span><span class="go">open ↗</span></a>
+            <a class="contact-row" href="https://linkedin.com/in/jathin24" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">linkedin.com/in/jathin24</span><span class="go">open ↗</span></a>
+            <div class="contact-row"><span class="k">location</span><span class="v">Tenali, Andhra Pradesh, India</span><span class="go muted">IST</span></div>
+            <div class="contact-row"><span class="k">phone</span><span class="v">+91 7075744311</span><span class="go muted">call</span></div>
+          </div>
+          <div class="contact-cta">
+            <div class="out muted">The fastest way to reach me is email. I'm open to internships, projects, and collaborations.</div>
+            <button class="btn-primary" id="copy-email">[ copy email ]</button>
+            <span class="copy-status" id="copy-status"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESUME WINDOW -->
+      <section class="win" id="win-resume" data-win="resume" style="left:420px;top:100px;width:min(560px,calc(100vw - 100px));">
+        <div class="win-bar">
+          <div class="win-dots">
+            <button class="wdot close" data-action="close" aria-label="Close"></button>
+            <button class="wdot min" data-action="min" aria-label="Minimize"></button>
+            <button class="wdot max" data-action="max" aria-label="Maximize"></button>
+          </div>
+          <div class="win-title">resume.pdf — preview</div>
+          <div class="win-badge">pdf</div>
+        </div>
+        <div class="win-body">
+          <div class="line"><span class="p">jathin@portfolio:~$</span> <span class="cmd">open resume.pdf</span></div>
+          <div class="resume-card">
+            <div class="resume-icon">PDF</div>
+            <div class="resume-meta">
+              <div class="resume-name">Jathin_Lalith_Dachepelli_Final_Resume.pdf</div>
+              <div class="muted">Updated: ML &amp; AI Intern (Flipkart, Data Science Dept) · KKR &amp; KSR Institute of Technology and Sciences · CGPA 8.82/10 · no coursework clutter.</div>
+              <div class="resume-actions">
+                <a class="btn-primary" href="../Jathin_Lalith_Dachepalli_Final_Resume.pdf" target="_blank" rel="noopener">[ open pdf ]</a>
+                <span class="muted small">(local file in the workspace)</span>
+              </div>
+            </div>
+          </div>
+          <div class="term-block">
+            <div class="out muted">Highlights baked into the resume:</div>
+            <ul class="xp-list compact">
+              <li>Flipkart — Machine Learning &amp; AI Intern (Remote), Data Science Dept, Jun 2025–Nov 2025</li>
+              <li>KKR &amp; KSR Institute of Technology and Sciences, B.Tech CSE (2023–2027), CGPA 8.82/10</li>
+              <li>Detailed project descriptions + tech stacks + live/GitHub links</li>
+              <li>LinkedIn: linkedin.com/in/jathin24</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dock -->
+    <footer class="dock">
+      <div class="dock-left">
+        <button class="dock-item" data-open-win="about"><span class="dock-icon">>_</span><span class="dock-label">about</span></button>
+        <button class="dock-item" data-open-win="projects"><span class="dock-icon">▦</span><span class="dock-label">projects</span></button>
+        <button class="dock-item" data-open-win="experience"><span class="dock-icon">≡</span><span class="dock-label">experience</span></button>
+        <button class="dock-item" data-open-win="skills"><span class="dock-icon">#</span><span class="dock-label">skills</span></button>
+        <button class="dock-item" data-open-win="contact"><span class="dock-icon">@</span><span class="dock-label">contact</span></button>
+        <button class="dock-item" data-open-win="resume"><span class="dock-icon">↓</span><span class="dock-label">resume</span></button>
+      </div>
+      <div class="dock-right">
+        <span class="dock-status"><span class="status-dot"></span>available for opportunities</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
