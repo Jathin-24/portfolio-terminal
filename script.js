@@ -2,6 +2,7 @@
 (() => {
   const $ = (s, c=document) => c.querySelector(s);
   const $$ = (s, c=document) => Array.from(c.querySelectorAll(s));
+  const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- DATA ---------- */
   const PROJECTS = [
@@ -31,10 +32,51 @@
   const desktop = $('#desktop');
   const bootLines = $$('.boot-line');
   const bootBar = $('#boot-bar');
+  function decryptLogo(){
+    const el = document.getElementById('boot-logo-text');
+    if(!el || REDUCE_MOTION) return;
+    const target = el.dataset.text || el.textContent || 'JATHIN_OS';
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*<>/\\_';
+    const total = target.length;
+    const start = performance.now();
+    const dur = 1200;
+    function step(){
+      const t = Math.max(0, Math.min(1, (performance.now() - start) / dur));
+      const resolved = Math.floor(t * total);
+      let out = '';
+      for(let i=0;i<total;i++){
+        out += i < resolved ? target[i] : glyphs[(Math.random()*glyphs.length)|0];
+      }
+      el.textContent = out;
+      if(t < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+    setTimeout(()=>{ el.textContent = target; }, dur + 150);
+  }
+  function runMemCheck(){
+    const el = document.getElementById('boot-mem');
+    if(!el) return;
+    const target = 16384;
+    if(REDUCE_MOTION){ el.textContent = target.toLocaleString('en-US'); return; }
+    const start = performance.now();
+    const dur = 950;
+    function step(){
+      const t = Math.max(0, Math.min(1, (performance.now() - start) / dur));
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(target * ease));
+      if(t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString('en-US');
+    }
+    requestAnimationFrame(step);
+    setTimeout(()=>{ el.textContent = target.toLocaleString('en-US'); }, dur + 150);
+  }
   function runBoot() {
     const status = document.getElementById('boot-status');
     const pct = document.getElementById('boot-percent');
     const msgs = ['INITIALIZING...','LOADING MODULES...','CONNECTING SERVICES...','PREPARING DESKTOP...','READY.'];
+    decryptLogo();
+    setTimeout(runMemCheck, 650);
     bootLines.forEach((line, i) => {
       const delay = Number(line.dataset.delay || i * 220);
       setTimeout(() => {
@@ -121,27 +163,65 @@
     getWins().forEach(w=>w.classList.toggle('focused', w===win));
     updateEmptyState();
   }
+  function animateOpen(win){
+    win.classList.remove('closing');
+    win.classList.add('opening');
+    // force reflow so animation restarts
+    void win.offsetWidth;
+    win.addEventListener('animationend', function handler(e){
+      if(e.animationName !== 'macOpen') return;
+      win.classList.remove('opening');
+      win.removeEventListener('animationend', handler);
+    });
+  }
+
   function openWindow(name){
     const win = document.getElementById('win-'+name);
     if(!win) return;
+    const wasHidden = win.style.display === 'none' || win.classList.contains('minimized');
     win.classList.remove('minimized','closing');
     win.style.display = 'flex';
     bringToFront(win);
     refreshDock();
     updateEmptyState();
+    if(wasHidden) animateOpen(win);
   }
+
   function closeWindow(win){
+    if(win.classList.contains('closing')) return;
+    win.classList.remove('opening');
     win.classList.add('closing');
-    setTimeout(()=>{
+    const finish = () => {
       win.classList.remove('closing');
       // remove spawned terminals, hide built-ins
       if(win.dataset.dynamic==='1'){ win.remove(); }
       else { win.style.display='none'; win.classList.add('minimized'); }
       refreshDock(); updateEmptyState();
-    }, 160);
+    };
+    // fallback in case animationend doesn't fire
+    const t = setTimeout(finish, 260);
+    win.addEventListener('animationend', function handler(e){
+      if(e.animationName !== 'macClose') return;
+      clearTimeout(t);
+      win.removeEventListener('animationend', handler);
+      finish();
+    });
   }
   function minimizeWindow(win){
-    win.classList.add('minimized'); win.style.display='none'; refreshDock(); updateEmptyState();
+    if(win.classList.contains('closing')) return;
+    win.classList.remove('opening');
+    win.classList.add('closing'); // use same nice animation for minimize
+    const t = setTimeout(done, 260);
+    function done(){
+      clearTimeout(t);
+      win.removeEventListener('animationend', handler);
+      win.classList.remove('closing');
+      win.classList.add('minimized');
+      win.style.display='none';
+      refreshDock(); updateEmptyState();
+    }
+    function handler(e){ if(e.animationName==='macClose') done(); }
+    win.addEventListener('animationend', handler);
   }
   function toggleMax(win){
     const was = win.classList.contains('maximized');
@@ -180,16 +260,75 @@
     });
   }
 
+  /* ---------- SIGNAL WAVE (smooth, sine-driven) ---------- */
+  const waveBars = $$('#wave-bars span');
+  let wavePhase = 0.6, waveLast = 0;
+  function paintWave(t){
+    for(let i=0;i<waveBars.length;i++){
+      const p = t - i * 0.34;
+      const mix = Math.sin(p) * 0.72 + Math.sin(p * 0.53 + i * 0.19) * 0.28;
+      const level = mix * 0.5 + 0.5;
+      waveBars[i].style.height = (14 + level * 82).toFixed(1) + '%';
+      waveBars[i].style.opacity = (0.3 + level * 0.6).toFixed(2);
+    }
+  }
+  function waveFrame(ts){
+    requestAnimationFrame(waveFrame);
+    if(document.body.classList.contains('fx-off')) return;
+    if(!waveLast) waveLast = ts;
+    const dt = Math.min(64, ts - waveLast);
+    if(dt < 33) return;
+    waveLast = ts;
+    wavePhase += dt * 0.0032;
+    paintWave(wavePhase);
+  }
+  if(waveBars.length){
+    paintWave(wavePhase);
+    if(!REDUCE_MOTION) requestAnimationFrame(waveFrame);
+  }
+
+  /* ---------- ACTIVITY HEATMAP ---------- */
+  function buildHeatmap(){
+    const heat = document.getElementById('heatmap');
+    if(!heat) return;
+    const cols = 20, rows = 3;
+    let html = '';
+    for(let r=0;r<rows;r++){
+      for(let c=0;c<cols;c++){
+        const wave = (Math.sin(c*0.62 + r*1.15) + Math.sin(c*0.18 - r*0.9) + 2) / 4;
+        const spike = Math.sin(c*1.37 + r*2.1) > 0.86 ? 0.32 : 0;
+        const a = Math.max(0, Math.min(1, wave*0.72 + spike));
+        const h = a < 0.2 ? 0.05 : 0.08 + a*0.62;
+        const delay = ((c + r*cols) * 0.01).toFixed(2);
+        html += `<i style="--h:${h.toFixed(2)};--d:${delay}s"></i>`;
+      }
+    }
+    heat.innerHTML = html;
+  }
+  buildHeatmap();
+
+  /* ---------- SPARKLINE REPLAY ---------- */
+  function playSpark(){
+    $$('.spark-line,.spark-area,.spark-pulse,.spark-dot').forEach(el=>{
+      el.style.animation = 'none';
+      el.getBoundingClientRect();
+      el.style.animation = '';
+    });
+  }
+
+  let emptyWasVisible = false;
   function updateEmptyState(){
     const empty = document.getElementById('empty-state');
     const hint = document.getElementById('desktop-hint');
     const widgets = document.getElementById('bg-widgets');
     if(!empty) return;
     const any = visibleWins().length > 0;
-    empty.classList.toggle('visible', !any);
+    const show = !any;
+    empty.classList.toggle('visible', show);
     if(hint) hint.classList.toggle('dimmed', !any);
     if(widgets) widgets.classList.toggle('dim', any);
-    if(!any) animateStats();
+    if(show && !emptyWasVisible){ animateStats(); playSpark(); }
+    emptyWasVisible = show;
   }
 
   function bindWindow(win){
@@ -376,13 +515,14 @@
   const canvas = document.getElementById('fx-canvas');
   const ctx = canvas.getContext('2d');
   let W=0,H=0,cols=0,drops=[],particles=[],mouse={x:-999,y:-999};
+  const RAIN = 20;
   function resize(){
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
-    cols = Math.floor(W/18);
-    drops = Array(cols).fill(0).map(()=>Math.random()*H/18);
-    particles = Array(Math.min(70, Math.floor(W*H/22000))).fill(0).map(()=>({
-      x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.8+.4
+    cols = Math.floor(W/RAIN);
+    drops = Array(cols).fill(0).map(()=>Math.random()*H/RAIN);
+    particles = Array(Math.min(48, Math.floor(W*H/34000))).fill(0).map(()=>({
+      x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.24, vy:(Math.random()-.5)*.24, r:Math.random()*1.6+.35
     }));
   }
   function accentRGB(){
@@ -394,18 +534,21 @@
     requestAnimationFrame(draw);
     if(ts-last < 42) return; // ~24fps
     last=ts;
-    ctx.clearRect(0,0,W,H);
     const rgb = accentRGB();
-    // matrix rain
+    // subtle trail fade (keeps rain visible with "falling code" trails)
+    ctx.fillStyle = 'rgba(5,7,5,0.14)';
+    ctx.fillRect(0,0,W,H);
     ctx.font = '13px JetBrains Mono, monospace';
     for(let i=0;i<drops.length;i++){
-      const ch = Math.random() > 0.5 ? '1' : '0';
-      const x = i*18;
-      const y = drops[i]*18;
-      ctx.fillStyle = `rgba(${rgb},${0.12 + Math.random()*0.18})`;
+      const chars = '01{}<>/;:+=-_';
+      const ch = chars[Math.floor(Math.random()*chars.length)];
+      const x = i*RAIN;
+      const y = drops[i]*RAIN;
+      const head = Math.random() > 0.96;
+      ctx.fillStyle = head ? `rgba(${rgb},0.55)` : `rgba(${rgb},${0.10 + Math.random()*0.18})`;
       ctx.fillText(ch, x, y);
-      if(y > H && Math.random() > 0.985) drops[i]=0;
-      drops[i] += 0.35 + Math.random()*0.25;
+      if(y > H && Math.random() > 0.985) drops[i] = Math.random()*-20;
+      drops[i] += 0.28 + Math.random()*0.22;
     }
     // particles
     ctx.lineWidth = 1;
@@ -417,12 +560,12 @@
       // mouse repel
       const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy);
       if(d<110){ p.x += dx/d*1.2; p.y += dy/d*1.2; }
-      ctx.fillStyle = `rgba(${rgb},0.35)`;
+      ctx.fillStyle = `rgba(${rgb},0.28)`;
       ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
       for(let j=i+1;j<particles.length;j++){
         const q=particles[j]; const dd=Math.hypot(p.x-q.x,p.y-q.y);
-        if(dd<120){
-          ctx.strokeStyle = `rgba(${rgb},${0.10*(1-dd/120)})`;
+        if(dd<105){
+          ctx.strokeStyle = `rgba(${rgb},${0.075*(1-dd/110)})`;
           ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
         }
       }
@@ -471,12 +614,13 @@
     bringToFront(win);
     wireTerminal(win.querySelector('.term-input'), win.querySelector('.term-output'));
     refreshDock(); updateEmptyState();
+    animateOpen(win);
     if(initialCmd) {
       const inp = win.querySelector('.term-input');
       inp.value = initialCmd;
       inp.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter'}));
     }
-    setTimeout(()=>win.querySelector('.term-input')?.focus(), 60);
+    setTimeout(()=>win.querySelector('.term-input')?.focus(), 120);
     return win;
   }
 
