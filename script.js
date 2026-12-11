@@ -445,8 +445,8 @@
     });
   }
 
-  // Start: show about, hide others
-  getWins().forEach(w => { if(w.id !== 'win-about'){ w.style.display='none'; w.classList.add('minimized'); } });
+  // Start: hide all windows on boot (desktop starts clean)
+  getWins().forEach(w => { w.style.display='none'; w.classList.add('minimized'); w.classList.remove('focused'); });
   refreshDock(); updateEmptyState();
   // open about on load handled after boot
 
@@ -463,7 +463,8 @@
     const [c, ...rest] = cmd.toLowerCase().split(/\s+/);
     const arg = rest.join(' ');
     const commands = {
-      help: () => mout('commands: help, about, projects, skills, experience, contact, resume, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami'),
+      help: () => mout('commands: help, about, projects, skills, experience, contact, resume, tailor, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami'),
+      tailor: () => { openWindow('tailor'); mout('opened AI resume tailor — enter a role/JD and generate'); },
       about: () => openWindow('about'),
       projects: () => { openWindow('projects'); mout(`opened projects window (${PROJECTS.length} items)`); },
       skills: () => openWindow('skills'),
@@ -693,7 +694,8 @@
   /* ---------- BUTTONS ---------- */
   $('#btn-new-terminal').addEventListener('click', ()=>spawnTerminal());
   $('#empty-new-terminal').addEventListener('click', ()=>spawnTerminal());
-  $('#empty-open-all').addEventListener('click', ()=> ['about','projects','experience','skills','contact','resume'].forEach(openWindow));
+  $('#empty-open-all').addEventListener('click', ()=> ['about','projects','experience','skills','contact','resume','tailor'].forEach(openWindow));
+  $('#btn-tailor')?.addEventListener('click', ()=>openWindow('tailor'));
 
   /* ---------- FX TOGGLE ---------- */
   const FX_KEY='jathin_os_fx';
@@ -717,6 +719,7 @@
     {icon:'#', text:'Open Skills', hint:'window', run:()=>openWindow('skills')},
     {icon:'@', text:'Open Contact', hint:'window', run:()=>openWindow('contact')},
     {icon:'↓', text:'Open Resume', hint:'window', run:()=>openWindow('resume')},
+    {icon:'*', text:'Open AI Resume Tailor', hint:'window', run:()=>openWindow('tailor')},
     {icon:'+', text:'Open all windows', hint:'layout', run:()=>['about','projects','experience','skills','contact','resume'].forEach(openWindow)},
     {icon:'::', text:'Tile windows', hint:'layout', run:()=>tileWindows()},
     {icon:'//', text:'Cascade windows', hint:'layout', run:()=>cascadeWindows()},
@@ -773,10 +776,297 @@
     if(k==='4') openWindow('skills');
     if(k==='5') openWindow('contact');
     if(k==='6') openWindow('resume');
+    if(k==='7' || k==='a') openWindow('tailor');
     if(k==='t') tileWindows();
     if(k==='n') spawnTerminal();
     if(k==='escape') { const f = getWins().find(w=>w.classList.contains('focused') && w.style.display!=='none'); if(f) minimizeWindow(f); }
   });
+
+
+  /* ---------- AI RESUME TAILOR (local, no API) ---------- */
+  const MASTER_RESUME = {
+    name: 'Jathin Lalith Dachepelli',
+    phone: '+91 7075744311',
+    email: 'jlr.jathinlalith@gmail.com',
+    linkedin: 'linkedin.com/in/jathin24',
+    github: 'github.com/Jathin-24',
+    education: {
+      school: 'KKR & KSR Institute of Technology and Sciences, Andhra Pradesh',
+      degree: 'Bachelor of Technology in Computer Science and Engineering',
+      dates: 'Aug 2023 - Jul 2027 (Expected)',
+      cgpa: 'CGPA: 8.82/10'
+    },
+    experience: [
+      {
+        title: 'Machine Learning & AI Intern (Remote)',
+        company: 'Flipkart Pvt. Ltd. - Data Science Department',
+        dates: 'Jun 2025 - Nov 2025',
+        bullets: [
+          'Worked on real-world e-commerce datasets to build and evaluate machine learning models used for business decision support.',
+          'Performed data preprocessing, exploratory data analysis, and feature engineering to improve model quality and reliability.',
+          'Trained, tuned, and tested predictive models using Python, scikit-learn, Pandas, NumPy, and Matplotlib, and supported deployment-oriented workflows.',
+          'Collaborated in a remote team setting and gained practical exposure to production-minded ML problem solving in a large-scale product environment.'
+        ],
+        tags: ['python','machine learning','ml','ai','data science','pandas','numpy','scikit-learn','matplotlib','eda','feature engineering','model','deployment','ecommerce','analytics']
+      }
+    ],
+    projects: [
+      { name:'Vault', dates:'Feb 2026 - Mar 2026', one:'Privacy-first personal finance PWA with local-first storage and AI-assisted receipt scanning.', bullets:['Built a privacy-first personal finance PWA with local-first storage, AI-assisted receipt scanning, spending insights, and offline-friendly workflows.','Implemented secure local data handling, OCR-based receipt extraction, budgeting views, and a polished mobile-first dashboard experience.'], tech:'React 19, TypeScript, Vite, Dexie.js, Tailwind CSS, Groq API, Tesseract.js', live:'https://vault-ruddy-two.vercel.app', github:'https://github.com/Jathin-24/Vault', tags:['react','typescript','pwa','frontend','ai','ocr','privacy','local-first','tailwind','vite','finance'] },
+      { name:'Nivesh', dates:'Feb 2026 - Mar 2026', one:'AI-powered stock analysis platform combining market data and LLM-generated research insights.', bullets:['Built an AI-powered stock analysis platform combining market data, technical indicators, and LLM-generated research insights.','Implemented stock discovery, charting, indicator views, and AI-assisted summaries to support investment research workflows.'], tech:'React 18, Vite, Node.js, Express, Groq API, Chart.js, TradingView Lightweight Charts, yfinance', github:'https://github.com/Jathin-24/nivesh', tags:['react','node','express','ai','llm','finance','charts','full stack','api','stock'] },
+      { name:'Aasha Saathi', dates:'Nov 2025 - Mar 2026', one:'AI healthcare companion with triage, medicine identification, and multilingual support.', bullets:['Built an AI healthcare companion for symptom triage, medicine identification, report simplification, hospital discovery, and multilingual support.','Integrated voice interaction, OCR, maps/location workflows, and AI-backed assistance for practical patient-facing use cases.'], tech:'React 19, Vite, Tailwind CSS, Groq API, Tesseract.js, Web Speech API, Leaflet, OpenStreetMap', live:'https://aasha-saathi.vercel.app', github:'https://github.com/Jathin-24/Aasha-Saathi', tags:['react','ai','healthcare','ocr','voice','maps','frontend','pwa','multilingual','llm'] },
+      { name:'SafeSphere', dates:'Feb 2026', one:'Real-time family safety platform with live location sharing and SOS alerts.', bullets:['Built a real-time family safety platform with live location sharing, SOS alerts, geofencing, and emergency contact workflows.','Implemented phone OTP authentication, Socket.IO-powered live updates, and map-based safety monitoring features.'], tech:'React 18, Vite, Node.js, Express, MongoDB, Socket.IO, Leaflet, Firebase Auth, Tailwind CSS', github:'https://github.com/Jathin-24/safesphere', tags:['react','node','express','mongodb','socket.io','real-time','maps','full stack','firebase','safety'] },
+      { name:'Odyssey', dates:'Jan 2026 - Feb 2026', one:'Immersive 3D travel storytelling platform with cinematic scroll-based interactions.', bullets:['Built an immersive 3D travel storytelling platform with cinematic scroll-based interactions and interactive destination experiences.','Implemented rich motion design, 3D scenes, and responsive UI to create a premium web experience.'], tech:'React 19, Vite, Three.js, React Three Fiber, GSAP, Framer Motion, Tailwind CSS', live:'https://odyssey-hazel-beta.vercel.app/', github:'https://github.com/Jathin-24/odyssey', tags:['react','three.js','3d','frontend','animation','gsap','creative','webgl'] },
+      { name:'LearnPath', dates:'Jan 2026', one:'Adaptive learning platform that generates personalized roadmaps with progress tracking.', bullets:['Developed an adaptive learning platform that generates personalized roadmaps based on goals, skill level, and time constraints.','Added progress tracking, milestone flow, and a clean dashboard experience for guided upskilling.'], tech:'React 18, Vite, React Router, Lucide React', live:'https://learnpath-red.vercel.app', github:'https://github.com/Jathin-24/LearnPath', tags:['react','frontend','education','product','ui','dashboard'] },
+      { name:'Scholarship Finder / Platform', dates:'Jan 2026', one:'Scholarship discovery platform with filtering and structured detail pages.', bullets:['Built a scholarship discovery platform to help students find relevant opportunities through filtering and structured detail pages.','Focused on responsive UI, clear information architecture, and practical search/browse flows.'], tech:'React 19, Vite, CSS', live:'https://scholarship-platform-tau.vercel.app/', github:'https://github.com/Jathin-24/scholarship-platform', tags:['react','frontend','web','ui','search','platform'] },
+      { name:'Smart Pill Dispenser', dates:'Dec 2025 - Jan 2026', one:'IoT medication management system for scheduled dispensing and caregiver monitoring.', bullets:['Created an IoT medication management system for scheduled dispensing, reminders, adherence tracking, and caregiver monitoring.','Worked across product, software workflow, and system design for a real-world healthcare support use case.'], tech:'IoT, Embedded Systems, Product Design, Dashboard Workflow', github:'https://github.com/Jathin-24/smart-pill-dispenser', tags:['iot','embedded','hardware','healthcare','systems','product'] },
+      { name:'AdmitGraph', dates:'Nov 2025 - Dec 2025', one:'University recommendation system using skill-based matching and admission prediction.', bullets:['Built a university recommendation system that uses skill-based matching and admission prediction to suggest suitable universities.','Implemented structured candidate inputs, ranked recommendations, and an explainable evaluation flow for decision support.'], tech:'React, Vite, Node.js, Python, ML/Data Processing, Vercel', live:'https://frontend-ffcjyduho-rangammas-projects.vercel.app', github:'https://github.com/Jathin-24/AdmitGraph', tags:['react','node','python','ml','full stack','data','recommendation'] },
+      { name:'PriceWatch / TrustVault', dates:'Oct 2025 - Nov 2025', one:'Product price-tracking platform with real-time comparisons and analytics.', bullets:['Built a product price-tracking platform with real-time comparisons, deal discovery, and historical price analytics.','Implemented search, comparison views, and data pipelines for tracking product prices across sources.'], tech:'Next.js, React, Node.js, Express, Prisma, PostgreSQL, Puppeteer, Cheerio, Chart.js', live:'https://trustvault-seven.vercel.app', github:'https://github.com/Jathin-24/TrustVault', tags:['next.js','react','node','express','postgresql','prisma','scraping','full stack','charts'] },
+      { name:'Parkinson\'s Detector', dates:'Jul 2025 - Aug 2025', one:'Deep-learning web app for Parkinson\'s screening from spiral drawings.', bullets:['Developed a deep-learning web app for Parkinson\'s screening from spiral drawings with a simple upload-and-predict workflow.','Connected a trained CNN model to a Flask backend and deployed the app for public access.'], tech:'Python, TensorFlow, Keras, Flask, CNN, Hugging Face Spaces', live:'https://huggingface.co/spaces/jathin-lalith/parkinsons-detector', github:'https://github.com/Jathin-24/Parkinsons-Disease-Detector', tags:['python','deep learning','cnn','tensorflow','flask','ml','healthcare','ai'] },
+      { name:'ResQ', dates:'Jun 2025', one:'Emergency response platform with SOS alerts and real-time location sharing.', bullets:['Built an emergency response platform with SOS alerts, real-time location sharing, and quick access to critical safety actions.','Designed the product around fast mobile-first interactions for urgent situations.'], tech:'React, Vite, PWA, Maps/Location APIs', live:'https://resq-black.vercel.app/', github:'https://github.com/Jathin-24/ResQ', tags:['react','pwa','frontend','maps','safety','mobile-first'] },
+      { name:'CookBook.AI', dates:'May 2025 - Jun 2025', one:'AI recipe assistant that generates personalized recipes from user-provided ingredients.', bullets:['Created an AI recipe assistant that generates personalized recipes from user-provided ingredients and preferences.','Implemented prompt-driven recipe generation with a simple, fast user flow for everyday cooking help.'], tech:'React, Vite, Groq API, Llama 3', live:'https://cookbookai.vercel.app/', github:'https://github.com/Jathin-24/CookBook.AI', tags:['react','ai','llm','frontend','prompt','groq'] },
+      { name:'AgriGuard', dates:'May 2025', one:'Plant disease diagnosis app with treatment and prevention guidance.', bullets:['Built a plant disease diagnosis app that provides treatment and prevention guidance from user inputs/images.','Designed the experience for quick, accessible agricultural decision support.'], tech:'React, Vite, AI/ML Workflow', live:'https://agriguard-beta.vercel.app/', github:'https://github.com/Jathin-24/AgriGuard', tags:['react','ai','ml','agriculture','frontend'] },
+      { name:'Swachh', dates:'May 2025', one:'Civic-tech PWA for reporting public waste issues with image and location capture.', bullets:['Created a civic-tech PWA for reporting public waste issues with image capture and location-aware reporting.','Focused on a lightweight reporting workflow to make civic issue submission fast and practical.'], tech:'React, Vite, PWA, Geolocation APIs', live:'https://swachh-app.vercel.app/', github:'https://github.com/Jathin-24/Swachh', tags:['react','pwa','civic tech','maps','frontend','mobile'] },
+      { name:'HackMate', dates:'2025', one:'Mobile app for discovering hackathons, forming teams, and managing collaboration.', bullets:['Built a mobile app for discovering hackathons, forming teams, and managing collaboration through a dedicated mobile workflow.','Implemented hackathon discovery, team formation, and real-time collaboration features for student builders.'], tech:'Flutter, Dart, Supabase, PostgreSQL, REST APIs', github:'https://github.com/Jathin-24/HackMate', tags:['flutter','dart','mobile','supabase','postgresql','real-time','app'] },
+      { name:'SmartDo Native', dates:'2025', one:'Native productivity app with task management and local-first behavior.', bullets:['Developed a native productivity app with task management, reminders, and a clean mobile-first workflow.','Focused on fast local-first interactions and practical everyday task organization.'], tech:'React Native, Expo, JavaScript, Local Storage', github:'https://github.com/Jathin-24/smartdo-native', tags:['react native','expo','mobile','javascript','app','productivity'] },
+      { name:'Luggage Tracker', dates:'2025', one:'Mobile luggage-tracking application for monitoring luggage status and updates.', bullets:['Created a mobile luggage-tracking application for monitoring luggage status and trip-related updates.','Built a simple tracking workflow aimed at reducing uncertainty during travel.'], tech:'React Native, Expo, JavaScript, Mobile UI', github:'https://github.com/Jathin-24/Luggage-Tracker-App', tags:['react native','expo','mobile','javascript','tracking','app'] },
+      { name:'Hisaabbol / Foreman', dates:'2025', one:'Voice-first business management platform for small business operations.', bullets:['Built a voice-first business management platform to help small business owners manage daily operations through simple conversational workflows.','Implemented business record flows and backend services for practical day-to-day usage.'], tech:'React, Vite, Node.js, Express, Supabase, Voice/Input Workflows', github:'https://github.com/Jathin-24/foreman', tags:['react','node','express','supabase','voice','full stack','business'] }
+    ],
+    skills: {
+      'Programming Languages': ['Python','Java','JavaScript','SQL'],
+      'Machine Learning & AI': ['Supervised Learning','Classification','Model Training','Model Evaluation','Feature Engineering','Data Preprocessing','Exploratory Data Analysis','Deep Learning (CNN basics)'],
+      'Libraries & Frameworks': ['Pandas','NumPy','Matplotlib','scikit-learn','TensorFlow','Keras','Flask','React','Node.js'],
+      'Developer Tools': ['Git','GitHub','VS Code','Vercel','Streamlit','Jupyter Notebook'],
+      'Databases': ['PostgreSQL','SQLite','MongoDB']
+    },
+    achievements: [
+      'Smart Interviews - Smart Coder (Diamond Certified): Earned Diamond certification for strong performance in data structures, algorithms, and problem-solving.',
+      'HackerRank: 5-star in Python, 4-star in Java, 4-star in C, and 3-star in SQL/problem-solving.',
+      'Salesforce Trailhead: 50+ badges with hands-on learning in CRM and cloud fundamentals.',
+      'Academic Excellence: 10.0 CGPA in Intermediate (Class 12).'
+    ],
+    certs: 'Salesforce Certified Agentforce Specialist; AWS Certified AI Practitioner; Oracle Cloud Infrastructure 2025 Certified Generative AI Professional; ServiceNow Certified System Administrator (CSA); ServiceNow Certified Application Developer (CAD); HackerRank: Python, Java, SQL, REST API; Smart Interviews: Smart Coder (Diamond), DSA'
+  };
+
+  const ROLE_PRESETS = [
+    { match: ['ai','ml','machine learning','data scientist','data science','deep learning'], label:'AI / ML Engineer', summary:'Computer Science undergraduate with hands-on machine learning internship experience at Flipkart and practical AI/ML project delivery across predictive modeling, data analysis, deep learning, and LLM-powered applications.', focusSkills:['Machine Learning & AI','Programming Languages','Libraries & Frameworks','Databases','Developer Tools'], projectTags:['ml','ai','python','data','deep learning','llm','model','cnn'] },
+    { match: ['frontend','front-end','react','ui','web developer'], label:'Frontend Developer', summary:'Computer Science undergraduate with strong frontend engineering experience building responsive React web apps, PWAs, dashboards, and polished product interfaces with real deployments.', focusSkills:['Programming Languages','Libraries & Frameworks','Developer Tools','Databases','Machine Learning & AI'], projectTags:['react','frontend','ui','pwa','web','dashboard','tailwind','typescript'] },
+    { match: ['backend','node','api','server','express'], label:'Backend Developer', summary:'Computer Science undergraduate with backend and full-stack project experience building APIs, real-time systems, data-backed services, and deployed web applications.', focusSkills:['Programming Languages','Libraries & Frameworks','Databases','Developer Tools','Machine Learning & AI'], projectTags:['node','express','api','backend','full stack','mongodb','postgresql','socket.io','real-time'] },
+    { match: ['full stack','fullstack','software engineer','sde','swe'], label:'Software Engineer (Full Stack)', summary:'Computer Science undergraduate with internship and project experience building end-to-end products across frontend, backend, data, and AI-powered workflows, with a strong focus on real deployed applications.', focusSkills:['Programming Languages','Libraries & Frameworks','Databases','Developer Tools','Machine Learning & AI'], projectTags:['full stack','react','node','api','ai','product','postgresql','mongodb'] },
+    { match: ['mobile','android','react native','flutter','app'], label:'Mobile App Developer', summary:'Computer Science undergraduate with hands-on mobile development experience building native/cross-platform apps, real-time features, and practical user-facing workflows.', focusSkills:['Programming Languages','Libraries & Frameworks','Databases','Developer Tools','Machine Learning & AI'], projectTags:['mobile','react native','flutter','expo','app','android','pwa'] },
+    { match: ['data analyst','analytics','analyst'], label:'Data Analyst', summary:'Computer Science undergraduate with Flipkart internship experience working on real-world datasets, EDA, feature engineering, and data-driven model evaluation using Python analytics tooling.', focusSkills:['Programming Languages','Machine Learning & AI','Libraries & Frameworks','Databases','Developer Tools'], projectTags:['data','python','ml','analytics','charts','eda'] }
+  ];
+
+  function pickRolePreset(roleText){
+    const r = (roleText||'').toLowerCase();
+    let best = ROLE_PRESETS[3], bestScore = -1;
+    for(const p of ROLE_PRESETS){
+      let sc = 0;
+      p.match.forEach(k => { if(r.includes(k)) sc += 2 + k.length/10; });
+      if(sc > bestScore){ bestScore = sc; best = p; }
+    }
+    return bestScore > 0 ? best : ROLE_PRESETS[3];
+  }
+
+  function extractKeywords(text){
+    const stop = new Set(['and','the','for','with','you','will','are','our','job','role','years','year','experience','work','team','using','use','build','building','good','strong','knowledge','skills','skill','ability','plus','from','that','this','have','has','into','your','their','etc','such','including','requirements','responsibilities','description','about','candidate','looking','required','preferred']);
+    return [...new Set((text||'').toLowerCase().replace(/[^a-z0-9+#.\s]/g,' ').split(/\s+/).filter(w=>w.length>2 && !stop.has(w)))];
+  }
+
+  function scoreProject(project, preset, keywords){
+    const hay = [project.name, project.one, ...(project.bullets||[]), project.tech, ...(project.tags||[])].join(' ').toLowerCase();
+    let s = 0;
+    preset.projectTags.forEach(t => { if(hay.includes(t.toLowerCase())) s += 3; });
+    keywords.forEach(k => { if(hay.includes(k)) s += 1.2; });
+    // small boost for deployed/live projects
+    if(project.live) s += 0.4;
+    return s;
+  }
+
+  function scoreSkillGroup(name, items, preset, keywords){
+    const hay = (name+' '+items.join(' ')).toLowerCase();
+    let s = 0;
+    const idx = preset.focusSkills.indexOf(name);
+    if(idx !== -1) s += (preset.focusSkills.length - idx) * 2;
+    keywords.forEach(k => { if(hay.includes(k)) s += 1; });
+    return s;
+  }
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function buildSuggestions(role, jd, preset, rankedProjects, matchedKeywords, missingKeywords){
+    const lines = [];
+    lines.push(`Target role detected: ${preset.label}.`);
+    lines.push(`Top projects selected: ${rankedProjects.slice(0,4).map(p=>p.name).join(', ')}.`);
+    if(matchedKeywords.length) lines.push(`Matched JD/profile keywords: ${matchedKeywords.slice(0,12).join(', ')}.`);
+    if(missingKeywords.length) lines.push(`Keywords to consider adding honestly (only if true): ${missingKeywords.slice(0,8).join(', ')}.`);
+    lines.push('Edit suggestion: keep the summary role-specific and move the most relevant 3-4 projects to the top.');
+    lines.push('Edit suggestion: mirror the JD language in skills/bullets where it matches your real experience (don\'t invent).');
+    if((jd||'').length < 40) lines.push('Tip: paste a full job description for a better match score and sharper suggestions.');
+    return lines.map(l=>`• ${l}`).join('\n');
+  }
+
+  function getTailorSections(){
+    const defs = ['summary','education','experience','skills','projects','certifications','achievements'];
+    const out = {};
+    defs.forEach(k=>{
+      const el = document.querySelector(`#sec-toggles input[data-sec="${k}"]`);
+      out[k] = el ? el.checked : true;
+    });
+    return out;
+  }
+
+  function renderTailoredResume(model){
+    const p = model;
+    const sec = p.sections || getTailorSections();
+    const skillsHtml = p.skillGroups.map(g=>`<div class="r-skill"><b>${esc(g.name)}:</b> ${esc(g.items.join(', '))}</div>`).join('');
+    const projHtml = p.projects.map(pr=>{
+      const links = [pr.live?`Live: ${esc(pr.live)}`:'', pr.github?`GitHub: ${esc(pr.github)}`:''].filter(Boolean).join(' | ');
+      return `<div class="r-item">
+        <div class="r-item-title">${esc(pr.name)} <span style="font-weight:400;color:#444">| ${esc(pr.tech)}</span></div>
+        <div class="r-meta">${esc(pr.dates)}${links?` | ${links}`:''}</div>
+        <ul>${pr.bullets.slice(0,2).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+      </div>`;
+    }).join('');
+    const expHtml = p.experience.map(ex=>`<div class="r-item">
+      <div class="r-item-title">${esc(ex.title)}</div>
+      <div class="r-meta">${esc(ex.company)} | ${esc(ex.dates)}</div>
+      <ul>${ex.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+    </div>`).join('');
+
+    const parts = [];
+    parts.push(`<h1>${esc(p.name)}</h1>`);
+    parts.push(`<div class="r-role">Target Role: ${esc(p.targetRole || p.presetLabel)}</div>`);
+    parts.push(`<div class="r-contact">${esc(p.phone)} | ${esc(p.email)} | ${esc(p.linkedin)} | ${esc(p.github)}</div>`);
+    if(sec.summary){ parts.push(`<div class="r-sec">Professional Summary</div><div class="r-text">${esc(p.summary)}</div>`); }
+    if(sec.education){ parts.push(`<div class="r-sec">Education</div><div class="r-item"><div class="r-item-title">${esc(p.education.school)}</div><div class="r-meta">${esc(p.education.degree)} | ${esc(p.education.dates)}</div><div class="r-text">${esc(p.education.cgpa)}</div></div>`); }
+    if(sec.experience){ parts.push(`<div class="r-sec">Experience</div>${expHtml}`); }
+    if(sec.skills){ parts.push(`<div class="r-sec">Technical Skills</div>${skillsHtml}`); }
+    if(sec.projects){ parts.push(`<div class="r-sec">Projects (Selected for Role)</div>${projHtml}`); }
+    if(sec.certifications){ parts.push(`<div class="r-sec">Certifications</div><div class="r-text">${esc(p.certs)}</div>`); }
+    if(sec.achievements){ parts.push(`<div class="r-sec">Achievements</div><ul>${p.achievements.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`); }
+    return parts.join('\n');
+  }
+
+  function generateTailored(){
+    const role = ($('#tailor-role')?.value || '').trim();
+    const jd = ($('#tailor-jd')?.value || '').trim();
+    const preset = pickRolePreset(role + ' ' + jd);
+    const keywords = extractKeywords(role + ' ' + jd);
+
+    const ranked = MASTER_RESUME.projects.map(p=>({p, s:scoreProject(p,preset,keywords)})).sort((a,b)=>b.s-a.s);
+    const selected = ranked.slice(0,6).map(x=>x.p);
+    const also = ranked.slice(6,9).map(x=>x.p.name);
+
+    const skillGroups = Object.entries(MASTER_RESUME.skills).map(([name, items])=>({name, items, s:scoreSkillGroup(name,items,preset,keywords)}))
+      .sort((a,b)=>b.s-a.s)
+      .map(g=>({name:g.name, items:g.items}));
+
+    // score
+    const hayAll = JSON.stringify(MASTER_RESUME).toLowerCase();
+    const matchedKeywords = keywords.filter(k=>hayAll.includes(k));
+    const missingKeywords = keywords.filter(k=>!hayAll.includes(k) && k.length>3).slice(0,12);
+    const base = 45;
+    const score = Math.max(35, Math.min(96, Math.round(base + matchedKeywords.length*2.2 + Math.min(20, ranked[0]?.s || 0))));
+
+    const summary = preset.summary + (also.length ? ` Additional relevant projects include ${also.join(', ')}.` : '');
+
+    const model = {
+      name: MASTER_RESUME.name,
+      phone: MASTER_RESUME.phone,
+      email: MASTER_RESUME.email,
+      linkedin: MASTER_RESUME.linkedin,
+      github: MASTER_RESUME.github,
+      targetRole: role || preset.label,
+      presetLabel: preset.label,
+      summary,
+      education: MASTER_RESUME.education,
+      experience: MASTER_RESUME.experience,
+      skillGroups,
+      projects: selected,
+      certs: MASTER_RESUME.certs,
+      achievements: MASTER_RESUME.achievements,
+      sections: getTailorSections()
+    };
+
+    const preview = $('#tailor-preview');
+    const scoreNum = $('#score-num');
+    const scoreSub = $('#score-sub');
+    const sugg = $('#tailor-suggestions');
+    if(preview) preview.innerHTML = renderTailoredResume(model);
+    if(scoreNum) scoreNum.textContent = score + '%';
+    if(scoreSub) scoreSub.textContent = `preset: ${preset.label} · ${selected.length} projects selected`;
+    if(sugg) sugg.textContent = buildSuggestions(role, jd, preset, selected, matchedKeywords, missingKeywords);
+
+    window.__lastTailoredResume = { model, html: preview ? preview.innerHTML : '' };
+    return model;
+  }
+
+  function downloadTailored(){
+    if(!window.__lastTailoredResume) generateTailored();
+    const { model, html } = window.__lastTailoredResume || {};
+    const doc = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(model?.name||'Resume')} - Tailored Resume</title>
+    <style>body{font-family:Georgia,'Times New Roman',serif;margin:28px;color:#111;max-width:900px}
+    h1{font-size:28px;margin:0 0 4px;font-family:Arial,Helvetica,sans-serif}
+    .r-role{font-size:12px;color:#333;margin-bottom:4px;font-family:Arial,Helvetica,sans-serif}
+    .r-contact{font-size:11px;color:#333;margin-bottom:10px;line-height:1.6;font-family:Arial,Helvetica,sans-serif}
+    .r-sec{font-size:13px;font-weight:700;border-bottom:1px solid #555;margin:14px 0 6px;padding-bottom:2px;font-family:Arial,Helvetica,sans-serif;text-transform:uppercase}
+    .r-item{margin-bottom:8px}.r-item-title{font-size:12px;font-weight:700;font-family:Arial,Helvetica,sans-serif}
+    .r-meta{font-size:10.5px;color:#444;margin:1px 0 3px;font-style:italic}
+    .r-text,.r-skill,li{font-size:11px;line-height:1.55;color:#222}
+    ul{margin:4px 0 0 18px} li{margin:2px 0}.r-skill b{font-family:Arial,Helvetica,sans-serif}
+    @media print{body{margin:14mm}}</style></head><body>${html}</body></html>`;
+    const blob = new Blob([doc], {type:'text/html'});
+    const a = document.createElement('a');
+    const safeRole = (model?.targetRole || 'role').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'role';
+    a.href = URL.createObjectURL(blob);
+    a.download = `Jathin_Lalith_Dachepalli_${safeRole}_Resume.html`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function printTailored(){
+    if(!window.__lastTailoredResume) generateTailored();
+    const { model, html } = window.__lastTailoredResume || {};
+    const w = window.open('', '_blank');
+    if(!w){ alert('Popup blocked. Use Download .html then open/print it.'); return; }
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(model?.name||'Resume')} - Tailored Resume</title>
+    <style>body{font-family:Georgia,'Times New Roman',serif;margin:24px;color:#111;max-width:900px}
+    h1{font-size:28px;margin:0 0 4px;font-family:Arial,Helvetica,sans-serif}
+    .r-role{font-size:12px;color:#333;margin-bottom:4px;font-family:Arial,Helvetica,sans-serif}
+    .r-contact{font-size:11px;color:#333;margin-bottom:10px;line-height:1.6;font-family:Arial,Helvetica,sans-serif}
+    .r-sec{font-size:13px;font-weight:700;border-bottom:1px solid #555;margin:14px 0 6px;padding-bottom:2px;font-family:Arial,Helvetica,sans-serif;text-transform:uppercase}
+    .r-item{margin-bottom:8px}.r-item-title{font-size:12px;font-weight:700;font-family:Arial,Helvetica,sans-serif}
+    .r-meta{font-size:10.5px;color:#444;margin:1px 0 3px;font-style:italic}
+    .r-text,.r-skill,li{font-size:11px;line-height:1.55;color:#222}
+    ul{margin:4px 0 0 18px} li{margin:2px 0}.r-skill b{font-family:Arial,Helvetica,sans-serif}
+    @media print{body{margin:14mm}}</style></head><body>${html}<script>window.onload=()=>{window.print();}<\/script></body></html>`);
+    w.document.close();
+  }
+
+  $('#btn-tailor-generate')?.addEventListener('click', generateTailored);
+  $('#btn-tailor-download')?.addEventListener('click', downloadTailored);
+  $('#btn-tailor-print')?.addEventListener('click', printTailored);
+  $('#btn-tailor-sample')?.addEventListener('click', ()=>{
+    $('#tailor-role').value = 'AI / ML Engineer Intern';
+    $('#tailor-jd').value = 'Looking for an AI/ML intern with strong Python skills, experience in machine learning, data preprocessing, EDA, feature engineering, model training and evaluation. Familiarity with scikit-learn, pandas, numpy, TensorFlow, and deploying ML solutions is a plus. Good problem solving and communication skills.';
+    generateTailored();
+  });
+  $('#btn-tailor-reset')?.addEventListener('click', ()=>{
+    $('#tailor-role').value=''; $('#tailor-jd').value='';
+    $('#score-num').textContent='--'; $('#score-sub').textContent='enter a role and generate';
+    $('#tailor-suggestions').textContent='Suggestions will appear here.';
+    $('#tailor-preview').innerHTML='<div class="muted small">Generated resume preview will appear here.</div>';
+    window.__lastTailoredResume = null;
+  });
+  // Re-render when section toggles change (keeps selections intact)
+  $$('#sec-toggles input[type="checkbox"]').forEach(cb => cb.addEventListener('change', ()=>{
+    if(window.__lastTailoredResume && window.__lastTailoredResume.model){
+      window.__lastTailoredResume.model.sections = getTailorSections();
+      const html = renderTailoredResume(window.__lastTailoredResume.model);
+      $('#tailor-preview').innerHTML = html;
+      window.__lastTailoredResume.html = html;
+    }
+  }));
 
   /* ---------- misc ---------- */
   updateEmptyState();
