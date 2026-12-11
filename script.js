@@ -6,22 +6,22 @@
 
   /* ---------- DATA ---------- */
   const PROJECTS = [
-    {name:'Vault — Provable Document Access Control', year:'2026', cat:'web', stack:['TypeScript','Next.js','Supabase RLS'], desc:'Per-email document grants, server-side authorization on every request, tamper-evident audit chain (including refusals), and instant revocation.', live:'https://vault-ruddy-two.vercel.app', github:'https://github.com/Jathin-24/Vault'},
-    {name:'Aasha Saathi — Voice Healthcare for Elderly', year:'2026', cat:'ai', stack:['Flutter','Dart','Gnani STT/TTS','Gemini/Groq'], desc:'Voice-first healthcare assistant with 10 Indian languages, AI fallback chain, YouTube bhajans, and a full demo mode without API keys.', live:'https://aasha-saathi.vercel.app', github:'https://github.com/Jathin-24/Aasha_Saathi_Final'},
-    {name:'LearnPath — AI Learning Path Recommender', year:'2026', cat:'ai', stack:['Python','TypeScript','Vercel'], desc:'Generates personalized learning paths with milestones, timelines, and curated resources based on goals and current skills. Built for HCLTech AMPLIFIED.', live:'https://learnpath-red.vercel.app', github:'https://github.com/Jathin-24/LearnPath'},
-    {name:'AdmitGraph — AI Study-Abroad Planner', year:'2026', cat:'ai', stack:['FastAPI','SerpApi','OpenRouter','Groq','Redis','Docker'], desc:'Evidence-linked program discovery, AI fit scoring/risk analysis, roadmaps, multi-LLM failover, caching, SMTP outbox, scheduler, JWT auth.', live:'https://frontend-ffcjyduho-rangammas-projects.vercel.app', github:'https://github.com/Jathin-24/AdmitGraph_Production_Blueprint'},
+    {name:'Vault - Provable Document Access Control', year:'2026', cat:'web', stack:['TypeScript','Next.js','Supabase RLS'], desc:'Per-email document grants, server-side authorization on every request, tamper-evident audit chain (including refusals), and instant revocation.', live:'https://vault-ruddy-two.vercel.app', github:'https://github.com/Jathin-24/Vault'},
+    {name:'Aasha Saathi - Voice Healthcare for Elderly', year:'2026', cat:'ai', stack:['Flutter','Dart','Gnani STT/TTS','Gemini/Groq'], desc:'Voice-first healthcare assistant with 10 Indian languages, AI fallback chain, YouTube bhajans, and a full demo mode without API keys.', live:'https://aasha-saathi.vercel.app', github:'https://github.com/Jathin-24/Aasha_Saathi_Final'},
+    {name:'LearnPath - AI Learning Path Recommender', year:'2026', cat:'ai', stack:['Python','TypeScript','Vercel'], desc:'Generates personalized learning paths with milestones, timelines, and curated resources based on goals and current skills. Built for HCLTech AMPLIFIED.', live:'https://learnpath-red.vercel.app', github:'https://github.com/Jathin-24/LearnPath'},
+    {name:'AdmitGraph - AI Study-Abroad Planner', year:'2026', cat:'ai', stack:['FastAPI','SerpApi','OpenRouter','Groq','Redis','Docker'], desc:'Evidence-linked program discovery, AI fit scoring/risk analysis, roadmaps, multi-LLM failover, caching, SMTP outbox, scheduler, JWT auth.', live:'https://frontend-ffcjyduho-rangammas-projects.vercel.app', github:'https://github.com/Jathin-24/AdmitGraph_Production_Blueprint'},
     {name:'Retail Sales & Inventory Copilot', year:'2026', cat:'ai', stack:['Python','Gemini LLM','MCP'], desc:'Manager-first retail decision support with natural-language queries, deterministic analytics, proactive alerts, and MCP extensibility.', github:'https://github.com/Jathin-24/retail-sales-inventory-copilot'},
     {name:'Codebase Summarizer', year:'2025', cat:'ai', stack:['Python','Gemini API'], desc:'Summarizes unfamiliar codebases into human-readable structure/function/dependency explanations for faster onboarding.', github:'https://github.com/Jathin-24/codebase_summarizer'},
-    {name:'CD Path — QR Event Booking PWA', year:'2026', cat:'web', stack:['Next.js','Supabase','QR','Vercel','PWA'], desc:'College-fest food token booking with user app, admin panel, real-time scanner, Gmail/WhatsApp confirmations. Zero downtime on event day.', github:'https://github.com/Jathin-24/CD-Path'},
+    {name:'CD Path - QR Event Booking PWA', year:'2026', cat:'web', stack:['Next.js','Supabase','QR','Vercel','PWA'], desc:'College-fest food token booking with user app, admin panel, real-time scanner, Gmail/WhatsApp confirmations. Zero downtime on event day.', github:'https://github.com/Jathin-24/CD-Path'},
     {name:'Visual Web Automation Builder', year:'2026', cat:'web', stack:['Python','Selenium','React'], desc:'Drag-and-drop browser automation that exports runnable Python/Selenium scripts. Built for non-technical users.', github:'https://github.com/Jathin-24/Visual-Web-Automation'},
-    {name:'EduVault — Academic File Sharing', year:'2026', cat:'web', stack:['React','Supabase','RLS','Netlify'], desc:'Role-based academic file platform with auth, realtime, edge functions, search, and download tracking. Won 1st place at college hackathon.', github:'https://github.com/Jathin-24/EduVault'},
-    {name:'Odyssey — 3D Web Experience', year:'2026', cat:'web', stack:['Three.js','JavaScript','HTML/CSS'], desc:'Interactive 3D travel journey with animated models, camera controls, and immersive visuals.', live:'https://odyssey-hazel-beta.vercel.app/', github:'https://github.com/Jathin-24/Odyssey'},
+    {name:'EduVault - Academic File Sharing', year:'2026', cat:'web', stack:['React','Supabase','RLS','Netlify'], desc:'Role-based academic file platform with auth, realtime, edge functions, search, and download tracking. Won 1st place at college hackathon.', github:'https://github.com/Jathin-24/EduVault'},
+    {name:'Odyssey - 3D Web Experience', year:'2026', cat:'web', stack:['Three.js','JavaScript','HTML/CSS'], desc:'Interactive 3D travel journey with animated models, camera controls, and immersive visuals.', live:'https://odyssey-hazel-beta.vercel.app/', github:'https://github.com/Jathin-24/Odyssey'},
     {name:'AI Blog Generator', year:'2026', cat:'ai', stack:['Python','LLaMA-2','Ollama'], desc:'Local LLM blog pipeline with prompt templates constrained to valid JSON for reliable downstream parsing.', github:'https://github.com/Jathin-24/AI_Blog_Generator'},
     {name:'SmartDo Native', year:'2025', cat:'mobile', stack:['React Native','Expo','TypeScript'], desc:'Smart task manager mobile app. Android APK built via GitHub Actions (Expo prebuild + Gradle) and published to Releases.', github:'https://github.com/Jathin-24/smartdo-native', apk:'https://github.com/Jathin-24/smartdo-native/releases/tag/v1.0.0'},
     {name:'Luggage Tracker App', year:'2025', cat:'mobile', stack:['React Native','Expo','TypeScript'], desc:'Mobile luggage tracking app. Android APK built via GitHub Actions and published to Releases.', github:'https://github.com/Jathin-24/Luggage-Tracker-App', apk:'https://github.com/Jathin-24/Luggage-Tracker-App/releases/tag/v1.0.0'},
-    {name:'HackMate — Hackathon Team Finder', year:'2026', cat:'mobile', stack:['Flutter','Dart'], desc:'Mobile app to find hackathon teammates by skills/interests/goals. Native Android CI workflow configured.', github:'https://github.com/Jathin-24/HackMate_Final'},
+    {name:'HackMate - Hackathon Team Finder', year:'2026', cat:'mobile', stack:['Flutter','Dart'], desc:'Mobile app to find hackathon teammates by skills/interests/goals. Native Android CI workflow configured.', github:'https://github.com/Jathin-24/HackMate_Final'},
     {name:'Hisaabbol Backend', year:'2026', cat:'backend', stack:['Node.js','Docker','Render'], desc:'Containerized expense/accounting backend deployed as a separate Render service.', live:'https://hisaabbol-backend.onrender.com', github:'https://github.com/Jathin-24/hisaabbol'},
-    {name:'CancerNet — Cancer Detection (DL)', year:'2025', cat:'ai', stack:['TensorFlow','Keras','CNN'], desc:'CNN-based cancer classification on medical imaging with augmentation and full evaluation metrics.', github:'https://github.com/Jathin-24/CancerNet'},
+    {name:'CancerNet - Cancer Detection (DL)', year:'2025', cat:'ai', stack:['TensorFlow','Keras','CNN'], desc:'CNN-based cancer classification on medical imaging with augmentation and full evaluation metrics.', github:'https://github.com/Jathin-24/CancerNet'},
     {name:'Customer Churn Prediction', year:'2025', cat:'ai', stack:['Python','scikit-learn','XGBoost'], desc:'End-to-end churn ML workflow: EDA, feature engineering, model training/evaluation, business-facing predictions.', github:'https://github.com/Jathin-24/customer-churn-prediction-system'},
     {name:'Traffic Accident Severity Prediction', year:'2025', cat:'ai', stack:['Python','scikit-learn'], desc:'Predicts accident severity from weather, road, time, and vehicle/driver features.', github:'https://github.com/Jathin-24/Traffic_Accident_Severity_Prediction_System'},
     {name:'Employee Attrition Prediction', year:'2025', cat:'ai', stack:['Python','scikit-learn'], desc:'HR attrition prediction using satisfaction, tenure, compensation, and performance signals.', github:'https://github.com/Jathin-24/Employee_Attrition_Prediction'}
@@ -464,14 +464,14 @@
     const arg = rest.join(' ');
     const commands = {
       help: () => mout('commands: help, about, projects, skills, experience, contact, resume, tailor, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami'),
-      tailor: () => { openWindow('tailor'); mout('opened AI resume tailor — enter a role/JD and generate'); },
+      tailor: () => { openWindow('tailor'); mout('opened AI resume tailor - enter a role/JD and generate'); },
       about: () => openWindow('about'),
       projects: () => { openWindow('projects'); mout(`opened projects window (${PROJECTS.length} items)`); },
       skills: () => openWindow('skills'),
       experience: () => openWindow('experience'),
       contact: () => openWindow('contact'),
       resume: () => openWindow('resume'),
-      whoami: () => mout('Jathin Lalith Dachepelli — SWE / AI / Full-Stack / Mobile'),
+      whoami: () => mout('Jathin Lalith Dachepelli - SWE / AI / Full-Stack / Mobile'),
       ls: () => mout('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf'),
       clear: () => { miniOut.innerHTML=''; },
       theme: () => {
@@ -598,7 +598,7 @@
             <button class="wdot min" data-action="min" aria-label="Minimize"></button>
             <button class="wdot max" data-action="max" aria-label="Maximize"></button>
           </div>
-          <div class="win-title">terminal_${termSeq}.sh — session</div>
+          <div class="win-title">terminal_${termSeq}.sh - session</div>
           <div class="win-badge">live</div>
         </div>
         <div class="win-body">
@@ -635,7 +635,7 @@
       const arg = rest.join(' ');
       const map = {
         help: () => print('commands: help, whoami, ls, projects, skills, experience, contact, resume, about, open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>, theme <green|blue|red|amber|purple>, neofetch, sudo hire-jathin, clear'),
-        whoami: () => print('Jathin Lalith Dachepelli — SWE / AI / Full-Stack / Mobile'),
+        whoami: () => print('Jathin Lalith Dachepelli - SWE / AI / Full-Stack / Mobile'),
         ls: () => print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf  terminal_*.sh'),
         about: () => { openWindow('about'); print('opened about.term'); },
         projects: () => { openWindow('projects'); print(`opened projects.log (${PROJECTS.length} projects)`); },
@@ -646,7 +646,7 @@
         clear: () => { out.innerHTML=''; },
         neofetch: () => { ['JATHIN_OS','user: jathin','role: SWE / AI / Full-Stack','intern: Flipkart ML & AI (Data Science)','college: KKR & KSR Institute of Technology and Sciences','cgpa: 8.82/10','stack: Python, TS, Flutter, FastAPI, AI/ML','motto: build real things.'].forEach(l=>print(l,'accent')); },
         sudo: () => {
-          if(arg === 'hire-jathin' || arg === 'hire jathin'){ print('ACCESS GRANTED ✅', 'accent'); print('Best move. Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact'); }
+          if(arg === 'hire-jathin' || arg === 'hire jathin'){ print('ACCESS GRANTED [OK]', 'accent'); print('Best move. Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact'); }
           else print('permission denied (try: sudo hire-jathin)', 'err');
         },
         theme: () => {
@@ -659,7 +659,7 @@
           if(map[arg]){ window.open(map[arg],'_blank','noopener'); print(`opening ${arg}...`); }
           else print('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey|hisaabbol>', 'err');
         },
-        curl: () => print('200 OK — jathin is online. repos: github.com/Jathin-24', 'accent')
+        curl: () => print('200 OK - jathin is online. repos: github.com/Jathin-24', 'accent')
       };
       (map[c] || (()=>print(`command not found: ${c} (try help)`, 'err')))();
     };
@@ -680,9 +680,9 @@
       const map = {
         help:()=>print('commands: help, about, projects, skills, experience, contact, resume, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami, neofetch, sudo hire-jathin'),
         about:()=>openWindow('about'), projects:()=>{openWindow('projects'); print(`opened projects (${PROJECTS.length})`);}, skills:()=>openWindow('skills'), experience:()=>openWindow('experience'), contact:()=>openWindow('contact'), resume:()=>openWindow('resume'),
-        whoami:()=>print('Jathin Lalith Dachepelli — SWE / AI / Full-Stack / Mobile'), ls:()=>print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf'), clear:()=>{mo.innerHTML='';},
+        whoami:()=>print('Jathin Lalith Dachepelli - SWE / AI / Full-Stack / Mobile'), ls:()=>print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf'), clear:()=>{mo.innerHTML='';},
         neofetch:()=>['JATHIN_OS','user: jathin','role: SWE / AI / Full-Stack','intern: Flipkart ML & AI (Data Science)','college: KKR & KSR ITS','cgpa: 8.82/10'].forEach(l=>print(l,'accent')),
-        sudo:()=>{ if(arg==='hire-jathin'||arg==='hire jathin'){print('ACCESS GRANTED ✅','accent'); print('Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact');} else print('permission denied (try: sudo hire-jathin)','err'); },
+        sudo:()=>{ if(arg==='hire-jathin'||arg==='hire jathin'){print('ACCESS GRANTED [OK]','accent'); print('Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact');} else print('permission denied (try: sudo hire-jathin)','err'); },
         theme:()=>{const ok=['green','blue','red','amber','purple']; if(ok.includes(arg)){setTheme(arg); print(`accent -> ${arg}`,'accent');} else print('usage: theme <green|blue|red|amber|purple>','err');},
         open:()=>{const m={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/'}; if(m[arg]){window.open(m[arg],'_blank','noopener'); print(`opening ${arg}...`);} else print('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>','err');}
       };
@@ -713,25 +713,25 @@
   const pList = $('#palette-list');
   const PALETTE = [
     {icon:'>_', text:'New terminal session', hint:'spawn', run:()=>spawnTerminal()},
-    {icon:'▣', text:'Open About', hint:'window', run:()=>openWindow('about')},
-    {icon:'▦', text:'Open Projects', hint:'window', run:()=>openWindow('projects')},
-    {icon:'≡', text:'Open Experience', hint:'window', run:()=>openWindow('experience')},
+    {icon:'>', text:'Open About', hint:'window', run:()=>openWindow('about')},
+    {icon:'#', text:'Open Projects', hint:'window', run:()=>openWindow('projects')},
+    {icon:'=', text:'Open Experience', hint:'window', run:()=>openWindow('experience')},
     {icon:'#', text:'Open Skills', hint:'window', run:()=>openWindow('skills')},
     {icon:'@', text:'Open Contact', hint:'window', run:()=>openWindow('contact')},
-    {icon:'↓', text:'Open Resume', hint:'window', run:()=>openWindow('resume')},
+    {icon:'v', text:'Open Resume', hint:'window', run:()=>openWindow('resume')},
     {icon:'*', text:'Open AI Resume Tailor', hint:'window', run:()=>openWindow('tailor')},
     {icon:'+', text:'Open all windows', hint:'layout', run:()=>['about','projects','experience','skills','contact','resume'].forEach(openWindow)},
     {icon:'::', text:'Tile windows', hint:'layout', run:()=>tileWindows()},
     {icon:'//', text:'Cascade windows', hint:'layout', run:()=>cascadeWindows()},
-    {icon:'●', text:'Theme: Green', hint:'accent', run:()=>setTheme('green')},
-    {icon:'●', text:'Theme: Blue', hint:'accent', run:()=>setTheme('blue')},
-    {icon:'●', text:'Theme: Red', hint:'accent', run:()=>setTheme('red')},
-    {icon:'●', text:'Theme: Amber', hint:'accent', run:()=>setTheme('amber')},
-    {icon:'●', text:'Theme: Purple', hint:'accent', run:()=>setTheme('purple')},
-    {icon:'↗', text:'Open GitHub', hint:'link', run:()=>window.open('https://github.com/Jathin-24','_blank')},
-    {icon:'↗', text:'Open LinkedIn', hint:'link', run:()=>window.open('https://linkedin.com/in/jathin24','_blank')},
-    {icon:'✉', text:'Send Email', hint:'link', run:()=>window.open('mailto:jlr.jathinlalith@gmail.com','_blank')},
-    {icon:'✦', text:'sudo hire-jathin', hint:'easter egg', run:()=>{ spawnTerminal('sudo hire-jathin'); }},
+    {icon:'*', text:'Theme: Green', hint:'accent', run:()=>setTheme('green')},
+    {icon:'*', text:'Theme: Blue', hint:'accent', run:()=>setTheme('blue')},
+    {icon:'*', text:'Theme: Red', hint:'accent', run:()=>setTheme('red')},
+    {icon:'*', text:'Theme: Amber', hint:'accent', run:()=>setTheme('amber')},
+    {icon:'*', text:'Theme: Purple', hint:'accent', run:()=>setTheme('purple')},
+    {icon:'^', text:'Open GitHub', hint:'link', run:()=>window.open('https://github.com/Jathin-24','_blank')},
+    {icon:'^', text:'Open LinkedIn', hint:'link', run:()=>window.open('https://linkedin.com/in/jathin24','_blank')},
+    {icon:'@', text:'Send Email', hint:'link', run:()=>window.open('mailto:jlr.jathinlalith@gmail.com','_blank')},
+    {icon:'*', text:'sudo hire-jathin', hint:'easter egg', run:()=>{ spawnTerminal('sudo hire-jathin'); }},
     {icon:'~', text:'Run neofetch', hint:'easter egg', run:()=>{ spawnTerminal('neofetch'); }},
   ];
   let palIndex = 0;
@@ -902,7 +902,7 @@
     lines.push('Edit suggestion: keep the summary role-specific and move the most relevant 3-4 projects to the top.');
     lines.push('Edit suggestion: mirror the JD language in skills/bullets where it matches your real experience (don\'t invent).');
     if((jd||'').length < 40) lines.push('Tip: paste a full job description for a better match score and sharper suggestions.');
-    return lines.map(l=>`• ${l}`).join('\n');
+    return lines.map(l=>`* ${l}`).join('\n');
   }
 
   function getTailorSections(){
@@ -994,7 +994,7 @@
     const sugg = $('#tailor-suggestions');
     if(preview) preview.innerHTML = renderTailoredResume(model);
     if(scoreNum) scoreNum.textContent = score + '%';
-    if(scoreSub) scoreSub.textContent = `preset: ${preset.label} · ${selected.length} projects selected`;
+    if(scoreSub) scoreSub.textContent = `preset: ${preset.label}  ${selected.length} projects selected`;
     if(sugg) sugg.textContent = buildSuggestions(role, jd, preset, selected, matchedKeywords, missingKeywords);
 
     window.__lastTailoredResume = { model, html: preview ? preview.innerHTML : '' };

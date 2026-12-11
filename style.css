@@ -1,5 +1,5 @@
 /* ==========================================
-   JATHIN_OS — monochrome terminal desktop
+   JATHIN_OS - monochrome terminal desktop
    ========================================== */
 :root{
   --accent:#39ff7a;
@@ -137,8 +137,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .wdot.max{background:#28c840}
 .wdot:hover{filter:brightness(1.1);transform:scale(1.1)}
 .wdot::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6);font-size:8px;font-weight:700;line-height:12px;text-align:center}
-.wdot.close:hover::after{content:'×';font-size:10px;line-height:10px}
-.wdot.min:hover::after{content:'–';font-size:10px;line-height:9px}
+.wdot.close:hover::after{content:'x';font-size:10px;line-height:10px}
+.wdot.min:hover::after{content:'-';font-size:10px;line-height:9px}
 .wdot.max:hover::after{content:'+';font-size:10px;line-height:10px}
 .win-title{flex:1;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win.focused .win-title{color:var(--text)}
@@ -196,7 +196,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pcard-links{display:flex;flex-wrap:wrap;gap:12px}
 .pcard-links a{font-size:11px;color:var(--accent)}
 .pcard-links a:hover{text-decoration:underline}
-.pcard-links a::after{content:' ↗';font-size:9px;opacity:.7}
+.pcard-links a::after{content:' ->';font-size:9px;opacity:.7}
 
 /* Experience */
 .xp{padding:14px 0;border-bottom:1px dashed var(--border)}
