@@ -56,7 +56,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .boot{position:fixed;inset:0;z-index:1000;background:#020302;display:flex;align-items:center;justify-content:center;padding:24px}
 .boot-inner{width:min(860px,100%)}
 .boot-brand{margin-bottom:28px}
-.boot-logo{font-size:clamp(28px,5vw,48px);font-weight:700;letter-spacing:4px;color:var(--accent);text-shadow:0 0 30px rgba(var(--accent-rgb),.25)}
+.boot-logo{font-size:clamp(30px,5.5vw,54px);font-weight:700;letter-spacing:6px;color:var(--accent);text-shadow:0 0 30px rgba(var(--accent-rgb),.28), 0 0 60px rgba(var(--accent-rgb),.10);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.boot-logo-mark{font-size:12px;letter-spacing:2px;color:var(--muted);border:1px solid var(--border-2);padding:6px 10px;border-radius:6px;background:rgba(var(--accent-rgb),.06);text-shadow:none}
 .boot-sub{color:var(--muted);font-size:12px;margin-top:8px;letter-spacing:1px}
 .boot-logo-text{display:inline-block;min-width:1ch;letter-spacing:4px}
 .boot-mem{color:var(--accent);font-variant-numeric:tabular-nums}
@@ -330,7 +331,7 @@ body.fx-off .bg-grid{opacity:.08}
 .boot-side-title{font-size:11px;color:var(--accent);margin-bottom:12px;letter-spacing:1px}
 .boot-kv{display:flex;justify-content:space-between;gap:12px;font-size:11px;padding:6px 0;border-bottom:1px dashed rgba(var(--accent-rgb),.12);color:var(--muted)}
 .boot-kv b{color:var(--text);font-weight:500;text-align:right}
-.boot-ascii{margin-top:14px;color:rgba(var(--accent-rgb),.55);font-size:11px;line-height:1.35;white-space:pre}
+.boot-ascii{margin-top:14px;color:rgba(var(--accent-rgb),.65);font-size:11px;line-height:1.35;white-space:pre;border:1px solid var(--border);padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.2)}
 .boot-progress-wrap{margin:18px 0 14px}
 .boot-progress-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
 #boot-percent{color:var(--accent);font-variant-numeric:tabular-nums}
@@ -516,3 +517,7 @@ body.fx-off .bg-grid{opacity:.08}
 .sec-toggles{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:8px}
 .sec-toggle{font-size:10px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .sec-toggle input{accent-color: var(--accent); }
+
+
+/* banner */
+.logo-ascii{color:rgba(var(--accent-rgb),.88);font-size:clamp(5px,0.78vw,10px);line-height:1.15;margin:0 0 16px;white-space:pre;text-shadow:0 0 24px rgba(var(--accent-rgb),.2), 0 0 2px rgba(var(--accent-rgb),.35);overflow-x:auto;max-width:100%;padding:4px 0;display:block;}
