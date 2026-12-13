@@ -483,7 +483,7 @@
       open: () => {
         const map = {
           github:'https://github.com/Jathin-24',
-          linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin-24',twitter:'https://x.com/Jathin-24',
+          linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin_24',twitter:'https://x.com/Jathin_24',
           email:'mailto:jlr.jathinlalith@gmail.com',
           aasha:'https://aasha-saathi.vercel.app',
           learnpath:'https://learnpath-red.vercel.app',
@@ -655,7 +655,7 @@
           else print(`usage: theme <${ok.join('|')}>`, 'err');
         },
         open: () => {
-          const map={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin-24',twitter:'https://x.com/Jathin-24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/',hisaabbol:'https://hisaabbol-backend.onrender.com'};
+          const map={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin_24',twitter:'https://x.com/Jathin_24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/',hisaabbol:'https://hisaabbol-backend.onrender.com'};
           if(map[arg]){ window.open(map[arg],'_blank','noopener'); print(`opening ${arg}...`); }
           else print('usage: open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey|hisaabbol>', 'err');
         },
@@ -684,7 +684,7 @@
         neofetch:()=>['JATHIN_OS','user: jathin','role: SWE / AI / Full-Stack','intern: Flipkart ML & AI (Data Science)','college: KKR & KSR ITS','cgpa: 8.82/10'].forEach(l=>print(l,'accent')),
         sudo:()=>{ if(arg==='hire-jathin'||arg==='hire jathin'){print('ACCESS GRANTED [OK]','accent'); print('Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact');} else print('permission denied (try: sudo hire-jathin)','err'); },
         theme:()=>{const ok=['green','blue','red','amber','purple']; if(ok.includes(arg)){setTheme(arg); print(`accent -> ${arg}`,'accent');} else print('usage: theme <green|blue|red|amber|purple>','err');},
-        open:()=>{const m={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin-24',twitter:'https://x.com/Jathin-24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/'}; if(m[arg]){window.open(m[arg],'_blank','noopener'); print(`opening ${arg}...`);} else print('usage: open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey>','err');}
+        open:()=>{const m={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin_24',twitter:'https://x.com/Jathin_24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/'}; if(m[arg]){window.open(m[arg],'_blank','noopener'); print(`opening ${arg}...`);} else print('usage: open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey>','err');}
       };
       (map[c]||(()=>print(`command not found: ${c} (try help)`,'err')))();
     };
@@ -730,7 +730,7 @@
     {icon:'*', text:'Theme: Purple', hint:'accent', run:()=>setTheme('purple')},
     {icon:'^', text:'Open GitHub', hint:'link', run:()=>window.open('https://github.com/Jathin-24','_blank')},
     {icon:'^', text:'Open LinkedIn', hint:'link', run:()=>window.open('https://linkedin.com/in/jathin24','_blank')},
-    {icon:'^', text:'Open X (Twitter)', hint:'link', run:()=>window.open('https://x.com/Jathin-24','_blank')},
+    {icon:'^', text:'Open X (Twitter)', hint:'link', run:()=>window.open('https://x.com/Jathin_24','_blank')},
     {icon:'@', text:'Send Email', hint:'link', run:()=>window.open('mailto:jlr.jathinlalith@gmail.com','_blank')},
     {icon:'*', text:'sudo hire-jathin', hint:'easter egg', run:()=>{ spawnTerminal('sudo hire-jathin'); }},
     {icon:'~', text:'Run neofetch', hint:'easter egg', run:()=>{ spawnTerminal('neofetch'); }},
