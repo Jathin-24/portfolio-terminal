@@ -463,7 +463,7 @@
     const [c, ...rest] = cmd.toLowerCase().split(/\s+/);
     const arg = rest.join(' ');
     const commands = {
-      help: () => mout('commands: help, about, projects, skills, experience, contact, resume, tailor, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami'),
+      help: () => mout('commands: help, about, projects, skills, experience, contact, resume, tailor, theme <green|blue|red|amber|purple>, open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami'),
       tailor: () => { openWindow('tailor'); mout('opened AI resume tailor - enter a role/JD and generate'); },
       about: () => openWindow('about'),
       projects: () => { openWindow('projects'); mout(`opened projects window (${PROJECTS.length} items)`); },
@@ -483,7 +483,7 @@
       open: () => {
         const map = {
           github:'https://github.com/Jathin-24',
-          linkedin:'https://linkedin.com/in/jathin24',
+          linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin-24',twitter:'https://x.com/Jathin-24',
           email:'mailto:jlr.jathinlalith@gmail.com',
           aasha:'https://aasha-saathi.vercel.app',
           learnpath:'https://learnpath-red.vercel.app',
@@ -492,7 +492,7 @@
           odyssey:'https://odyssey-hazel-beta.vercel.app/'
         };
         if(map[arg]) { window.open(map[arg], '_blank', 'noopener'); mout(`opening ${arg}...`); }
-        else mout('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>', 'err');
+        else mout('usage: open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey>', 'err');
       }
     };
     (commands[c] || (()=>mout(`command not found: ${c}. try "help"`, 'err')))();
@@ -634,7 +634,7 @@
       const [c, ...rest] = cmd.toLowerCase().split(/\s+/);
       const arg = rest.join(' ');
       const map = {
-        help: () => print('commands: help, whoami, ls, projects, skills, experience, contact, resume, about, open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>, theme <green|blue|red|amber|purple>, neofetch, sudo hire-jathin, clear'),
+        help: () => print('commands: help, whoami, ls, projects, skills, experience, contact, resume, about, open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey>, theme <green|blue|red|amber|purple>, neofetch, sudo hire-jathin, clear'),
         whoami: () => print('Jathin Lalith Dachepelli - SWE / AI / Full-Stack / Mobile'),
         ls: () => print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf  terminal_*.sh'),
         about: () => { openWindow('about'); print('opened about.term'); },
@@ -655,9 +655,9 @@
           else print(`usage: theme <${ok.join('|')}>`, 'err');
         },
         open: () => {
-          const map={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/',hisaabbol:'https://hisaabbol-backend.onrender.com'};
+          const map={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin-24',twitter:'https://x.com/Jathin-24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/',hisaabbol:'https://hisaabbol-backend.onrender.com'};
           if(map[arg]){ window.open(map[arg],'_blank','noopener'); print(`opening ${arg}...`); }
-          else print('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey|hisaabbol>', 'err');
+          else print('usage: open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey|hisaabbol>', 'err');
         },
         curl: () => print('200 OK - jathin is online. repos: github.com/Jathin-24', 'accent')
       };
@@ -678,13 +678,13 @@
       print(`jathin@portfolio:~$ ${cmd}`,'dim');
       const [c,...rest]=cmd.toLowerCase().split(/\s+/); const arg=rest.join(' ');
       const map = {
-        help:()=>print('commands: help, about, projects, skills, experience, contact, resume, theme <green|blue|red|amber|purple>, open <github|linkedin|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami, neofetch, sudo hire-jathin'),
+        help:()=>print('commands: help, about, projects, skills, experience, contact, resume, theme <green|blue|red|amber|purple>, open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph>, ls, clear, whoami, neofetch, sudo hire-jathin'),
         about:()=>openWindow('about'), projects:()=>{openWindow('projects'); print(`opened projects (${PROJECTS.length})`);}, skills:()=>openWindow('skills'), experience:()=>openWindow('experience'), contact:()=>openWindow('contact'), resume:()=>openWindow('resume'),
         whoami:()=>print('Jathin Lalith Dachepelli - SWE / AI / Full-Stack / Mobile'), ls:()=>print('about.term  projects.log  experience.log  skills.md  contact.sh  resume.pdf'), clear:()=>{mo.innerHTML='';},
         neofetch:()=>['JATHIN_OS','user: jathin','role: SWE / AI / Full-Stack','intern: Flipkart ML & AI (Data Science)','college: KKR & KSR ITS','cgpa: 8.82/10'].forEach(l=>print(l,'accent')),
         sudo:()=>{ if(arg==='hire-jathin'||arg==='hire jathin'){print('ACCESS GRANTED [OK]','accent'); print('Email: jlr.jathinlalith@gmail.com | LinkedIn: linkedin.com/in/jathin24'); openWindow('contact');} else print('permission denied (try: sudo hire-jathin)','err'); },
         theme:()=>{const ok=['green','blue','red','amber','purple']; if(ok.includes(arg)){setTheme(arg); print(`accent -> ${arg}`,'accent');} else print('usage: theme <green|blue|red|amber|purple>','err');},
-        open:()=>{const m={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/'}; if(m[arg]){window.open(m[arg],'_blank','noopener'); print(`opening ${arg}...`);} else print('usage: open <github|linkedin|email|aasha|learnpath|vault|admitgraph|odyssey>','err');}
+        open:()=>{const m={github:'https://github.com/Jathin-24',linkedin:'https://linkedin.com/in/jathin24',x:'https://x.com/Jathin-24',twitter:'https://x.com/Jathin-24',email:'mailto:jlr.jathinlalith@gmail.com',aasha:'https://aasha-saathi.vercel.app',learnpath:'https://learnpath-red.vercel.app',vault:'https://vault-ruddy-two.vercel.app',admitgraph:'https://frontend-ffcjyduho-rangammas-projects.vercel.app',odyssey:'https://odyssey-hazel-beta.vercel.app/'}; if(m[arg]){window.open(m[arg],'_blank','noopener'); print(`opening ${arg}...`);} else print('usage: open <github|linkedin|x|email|aasha|learnpath|vault|admitgraph|odyssey>','err');}
       };
       (map[c]||(()=>print(`command not found: ${c} (try help)`,'err')))();
     };
@@ -730,6 +730,7 @@
     {icon:'*', text:'Theme: Purple', hint:'accent', run:()=>setTheme('purple')},
     {icon:'^', text:'Open GitHub', hint:'link', run:()=>window.open('https://github.com/Jathin-24','_blank')},
     {icon:'^', text:'Open LinkedIn', hint:'link', run:()=>window.open('https://linkedin.com/in/jathin24','_blank')},
+    {icon:'^', text:'Open X (Twitter)', hint:'link', run:()=>window.open('https://x.com/Jathin-24','_blank')},
     {icon:'@', text:'Send Email', hint:'link', run:()=>window.open('mailto:jlr.jathinlalith@gmail.com','_blank')},
     {icon:'*', text:'sudo hire-jathin', hint:'easter egg', run:()=>{ spawnTerminal('sudo hire-jathin'); }},
     {icon:'~', text:'Run neofetch', hint:'easter egg', run:()=>{ spawnTerminal('neofetch'); }},
