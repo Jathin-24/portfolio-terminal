@@ -1,3 +1,11 @@
+@font-face{
+  font-family:'JetBrains Mono';
+  font-style:normal;
+  font-weight:300 700;
+  font-display:swap;
+  src:url('fonts/JetBrainsMono-latin.woff2') format('woff2');
+}
+
 /* ==========================================
    JATHIN_OS - monochrome terminal desktop
    ========================================== */
@@ -103,7 +111,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   background:linear-gradient(180deg, rgba(18,24,18,.96), rgba(10,14,10,.96));
   border:1px solid var(--border);
   border-radius:var(--radius); box-shadow:var(--shadow), var(--glow);
-  overflow:hidden; display:flex; flex-direction:column;
+  overflow:hidden; display:none; flex-direction:column;
   transition:box-shadow .18s, border-color .18s;
   transform-origin:center center;
   will-change:transform, opacity, filter;

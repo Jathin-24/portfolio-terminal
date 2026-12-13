@@ -285,7 +285,6 @@
   }
   if(waveBars.length){
     paintWave(wavePhase);
-    if(!REDUCE_MOTION) requestAnimationFrame(waveFrame);
   }
 
   /* ---------- ACTIVITY HEATMAP ---------- */
@@ -532,7 +531,12 @@
     return v || '57,255,122';
   }
   let last=0, fxOn=false;
-  function startFx(){ if(fxOn) return; fxOn=true; requestAnimationFrame(draw); }
+  function startFx(){
+    if(fxOn) return;
+    fxOn = true;
+    requestAnimationFrame(draw);
+    if(waveBars.length && !REDUCE_MOTION) requestAnimationFrame(waveFrame);
+  }
   function draw(ts){
     if(!fxOn) return;
     requestAnimationFrame(draw);
@@ -592,6 +596,7 @@
     win.id = id;
     win.dataset.win = id;
     win.dataset.dynamic = '1';
+    win.style.display = 'flex';
     win.style.left = Math.min(offset + 120, workspace.clientWidth - 360) + 'px';
     win.style.top = Math.min(offset + 60, workspace.clientHeight - 260) + 'px';
     win.style.width = 'min(680px, calc(100vw - 140px))';
