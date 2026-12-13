@@ -101,6 +101,7 @@
       // start clean: no windows open
       getWins().forEach(w => { w.style.display='none'; w.classList.add('minimized'); w.classList.remove('focused'); });
       refreshDock(); updateEmptyState();
+      if (typeof startFx === 'function') startFx();
       setTimeout(animateStats, 300);
     }, 480);
   }
@@ -530,9 +531,12 @@
     const v = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
     return v || '57,255,122';
   }
-  let last=0;
+  let last=0, fxOn=false;
+  function startFx(){ if(fxOn) return; fxOn=true; requestAnimationFrame(draw); }
   function draw(ts){
+    if(!fxOn) return;
     requestAnimationFrame(draw);
+    if(document.hidden) return;
     if(ts-last < 42) return; // ~24fps
     last=ts;
     const rgb = accentRGB();
@@ -572,10 +576,11 @@
       }
     }
   }
-  window.addEventListener('resize', resize);
+  let rzT=null;
+  window.addEventListener('resize', ()=>{ clearTimeout(rzT); rzT=setTimeout(resize, 150); });
   window.addEventListener('mousemove', (e)=>{mouse.x=e.clientX; mouse.y=e.clientY;});
   window.addEventListener('mouseleave', ()=>{mouse.x=-999;mouse.y=-999;});
-  resize(); requestAnimationFrame(draw);
+  resize();
 
   /* ---------- SPAWNABLE TERMINALS ---------- */
   function spawnTerminal(initialCmd=''){
