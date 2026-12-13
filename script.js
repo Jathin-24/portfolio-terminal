@@ -148,7 +148,6 @@
       </article>
     `).join('');
   }
-  renderProjects('all');
   $$('.filter').forEach(btn => btn.addEventListener('click', ()=>{
     $$('.filter').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
@@ -182,6 +181,7 @@
     const wasHidden = win.style.display === 'none' || win.classList.contains('minimized');
     win.classList.remove('minimized','closing');
     win.style.display = 'flex';
+    if(name==='projects' && !win.dataset.rendered){ renderProjects('all'); win.dataset.rendered='1'; }
     bringToFront(win);
     refreshDock();
     updateEmptyState();
